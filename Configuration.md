@@ -1,5 +1,3 @@
-# Configuration
-
 This document provides additional information on OpenCore user configuration file format used to set up the correct functioning of the macOS operating system and should not be considered a substitute to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
 
 ## Default Settings
