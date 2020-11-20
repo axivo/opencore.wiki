@@ -2,4 +2,4 @@ This document provides additional information on OpenCore user configuration fil
 
 ## Default Settings
 
-There are no default values within OpenCore. Only failsafe, which tries to reduce the harm on your system when the configuration is corrupted.
+There are no `default` values within OpenCore. Only `failsafe`, which tries to reduce the harm on your system when the configuration is corrupted.
