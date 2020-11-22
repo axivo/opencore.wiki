@@ -49,7 +49,7 @@ The goal is to make the OpenCore configuration as user-friendly as possible, whi
 
 ## AXIVO Settings
 
-### kexts Variable
+### Variable `kexts`
 
 The `kexts` variable contains a list of kexts to be installed. Each kext has a dictionary format which defines the Github project, repo and version. Example of installing `Lilu` and `Whatevergreen` kexts:
 
@@ -68,7 +68,7 @@ kexts = [
 ]
 ```
 
-### settings Variable
+### Variable `settings`
 
 The `settings` variable contains a dictionary of custom settings applied to default OpenCore values, present into `OpenCoreBuild` class. Example of updating default `PlatformInfo` values:
 
