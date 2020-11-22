@@ -118,3 +118,7 @@ if __name__ == '__main__':
     build.write_plist(settings)
     build.run_misc_tasks()
 ```
+
+## Settings Explained
+
+TODO
