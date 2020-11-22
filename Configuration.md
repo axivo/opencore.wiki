@@ -1,4 +1,18 @@
+#
+
 This document provides additional information and examples for OpenCore end-user configuration file format, used to set up the correct functionalities of the macOS operating system and should not be considered a substitute to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
+
+## Recomended Editor
+
+We recommend using [Visual Studio Code](https://code.visualstudio.com) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
+
+![Visual Studio Code](./images/vscode.png)
+
+You can install Visual Studio Code with [Homebrew](https://brew.sh):
+
+```sh
+~$ brew cask install visual-studio-code
+```
 
 ## Repo Clone
 
@@ -17,7 +31,7 @@ To clone a specific release, run:
 
 The `<release tag>` can be [1.0.5](./../releases/tag/1.0.5), for example.
 
-## Default Components
+## OpenCore Components
 
 The following OpenCore components are installed by default:
 
@@ -27,20 +41,62 @@ The following OpenCore components are installed by default:
 
 OpenCanopy is a graphical OpenCore user interface that runs in `External PickerMode` and relies on `OpenCorePkg OcBootManagementLib`, similar to the built-in text interface. See the [bugtracker issue](https://github.com/acidanthera/bugtracker/issues/759) details for current development status.
 
-## Default Settings
+## OpenCore Settings
 
 There are no `default` values within OpenCore. Only `failsafe`, which tries to reduce the harm on your system when the configuration is corrupted.
 
 The goal is to make the OpenCore configuration as user-friendly as possible, while understanding the settings to be applied. Therefore, `OpenCoreBuild` class contains a list of all OpenCore settings updated by repo maintainers, while `setup.py` contains only a list changed settings. This results in a very compact file, easy to read and understand by end-user.
 
-## Recomended Editor
+## AXIVO Settings
 
-We recommend using [Visual Studio Code](https://code.visualstudio.com) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
+### kexts Variable
 
-![Visual Studio Code](./images/vscode.png)
+The `kexts` variable contains a list of kexts to be installed. Each kext has a dictionary format which defines the Github project, repo and version. Example of installing `Lilu` and `Whatevergreen` kexts:
 
-You can install Visual Studio Code with [Homebrew](https://brew.sh):
+```python
+kexts = [
+    {
+        'project': 'Lilu',
+        'repo': 'acidanthera',
+        'version': '1.4.9'
+    },
+    {
+        'project': 'WhateverGreen',
+        'repo': 'acidanthera',
+        'version': '1.4.4'
+    }
+]
+```
 
-```sh
-~$ brew cask install visual-studio-code
+### settings Variable
+
+The `settings` variable contains a dictionary of custom settings applied to default OpenCore values, present into `OpenCoreBuild` class. Example of updating default `PlatformInfo` values:
+
+```python
+'PlatformInfo': {
+    'Automatic': False,
+    'CustomMemory': False,
+    'DataHub': {},
+    'Generic': {},
+    'Memory': {},
+    'PlatformNVRAM': {},
+    'SMBIOS': {},
+    'UpdateDataHub': False,
+    'UpdateNVRAM': False,
+    'UpdateSMBIOS': False,
+    'UpdateSMBIOSMode': 'Create'
+}
+```
+
+We will update only the `SMBIOS` and `UpdateSMBIOS` values:
+
+```python
+'PlatformInfo': {
+    'SMBIOS': {
+        'BoardProduct': 'Mac-7BA5B2D9E42DDD94',
+        'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
+        'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
+    },
+    'UpdateSMBIOS': True
+}
 ```
