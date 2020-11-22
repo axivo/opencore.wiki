@@ -68,7 +68,7 @@ kexts = [
 
 ### Variable `settings`
 
-The `settings` variable contains a dictionary of custom settings applied to default OpenCore values, present into `OpenCoreBuild` class. Example of updating default `PlatformInfo` values:
+The `settings` variable contains a dictionary of custom settings applied to default OpenCore values, present into `OpenCoreBuild` class. Example of updating the default `PlatformInfo` settings:
 
 ```python
 'PlatformInfo': {
@@ -99,7 +99,7 @@ We will update only the `SMBIOS` and `UpdateSMBIOS` values into `setup.py` file:
 }
 ```
 
-This will make the default OpenCore settings look like:
+This will make the default OpenCore `PlatformInfo` settings look like:
 
 ```python
 'PlatformInfo': {
