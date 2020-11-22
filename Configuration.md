@@ -8,7 +8,7 @@ The goal is to make the OpenCore configuration as user-friendly as possible, whi
 
 ## Recomended Editor
 
-We recommend using [Visual Studio Code](https://code.visualstudio.com) amd install the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
+We recommend using [Visual Studio Code](https://code.visualstudio.com) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
 
 ![Visual Studio Code](./images/vscode.png)
 
