@@ -103,4 +103,30 @@ We will update only the `SMBIOS` and `UpdateSMBIOS` values:
 
 Create the `setup.py` file containing all required customizations at the repo root, then execute it into a terminal:
 
-![Terminal Setup](./images/setup.png)
+```sh
+~$ cd github/opencore
+~$ python --version
+Python 2.7.16
+
+~$ python setup.py
+* OpenCore 0.6.3
+  - cleaning directory... OK
+  - downloading component... OK
+  - building files structure... OK
+  - cleaning directory... OK
+  - installing AppleMCEReporterDisabler... OK
+  - copying OcBinaryData files... OK
+* Lilu 1.4.9
+  - downloading component... OK
+  - building files structure... OK
+* NightShiftEnabler 1.0.0
+  - downloading component... OK
+  - building files structure... OK
+* WhateverGreen 1.4.4
+  - downloading component... OK
+  - building files structure... OK
+* OpenCore Configuration
+  - generating config.plist... OK
+* Miscellaneous
+  - fixing file permissions... OK
+```
