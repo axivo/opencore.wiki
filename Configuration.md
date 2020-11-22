@@ -17,6 +17,14 @@ To clone a specific release, run:
 
 The `<release tag>` can be [1.0.5](./../releases/tag/1.0.5), for example.
 
+## Default Components
+
+The following components are installed by default:
+
+- [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
+- [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
+  - [OcBinaryData](https://github.com/acidanthera/OcBinaryData), needed for OpenCanopy
+
 ## Default Settings
 
 There are no `default` values within OpenCore. Only `failsafe`, which tries to reduce the harm on your system when the configuration is corrupted.
