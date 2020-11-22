@@ -10,7 +10,7 @@ The goal is to make the OpenCore configuration as user-friendly as possible, whi
 
 We recommend using [Visual Studio Code](https://code.visualstudio.com) amd install the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
 
-![Visual Studio Code(./images/vscode.png)]
+![Visual Studio Code](./images/vscode.png)
 
 You can install Visual Studio Code with [Homebrew](https://brew.sh):
 
