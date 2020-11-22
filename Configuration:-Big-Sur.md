@@ -35,6 +35,9 @@ drwxrwxrwx  1 floren  staff   1.0K 19 Nov 17:56 OC
 
 ~$ rm -rf /Volumes/EFI/EFI
 ~$ cp -a Volumes/EFI/EFI /Volumes/EFI/
+
+~$ sudo diskutil unmount /dev/disk0s1
+Volume EFI on /dev/disk0s1 unmounted
 ```
 
 ## File `setup.py`
