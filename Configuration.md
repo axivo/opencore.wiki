@@ -15,7 +15,7 @@ To clone a specific release, run:
 ~$ git clone -b <release tag> --single-branch https://github.com/axivo/opencore.git
 ```
 
-The `<release tag>` can be [1.0.5](/../releases/tag/1.0.5), for example.
+The `<release tag>` can be [1.0.5](/../..//releases/tag/1.0.5), for example.
 
 ## Default Settings
 
