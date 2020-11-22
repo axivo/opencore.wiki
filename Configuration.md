@@ -98,3 +98,9 @@ We will update only the `SMBIOS` and `UpdateSMBIOS` values:
     'UpdateSMBIOS': True
 }
 ```
+
+## File `setup.py`
+
+Create the `setup.py` file containing all required customizations at the repo root, then execute it into a terminal:
+
+![Terminal Setup](./images/setup.png)
