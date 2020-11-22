@@ -1,5 +1,19 @@
-This document provides additional information and examples on OpenCore user configuration file format used to set up the correct functioning of the macOS operating system and should not be considered a substitute to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
+This document provides additional information and examples for OpenCore end-user configuration file format, used to set up the correct functionalities of the macOS operating system and should not be considered a substitute to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
 
 ## Default Settings
 
 There are no `default` values within OpenCore. Only `failsafe`, which tries to reduce the harm on your system when the configuration is corrupted.
+
+The goal is to make the OpenCore configuration as user-friendly as possible, while understanding the settings to be applied. Therefore, `OpenCoreBuild` class contains a list of all OpenCore settings updated by repo maintainers, while `setup.py` contains only a list changed settings. This results in a very compact file, easy to read and understand by end-user.
+
+## Recomended Editor
+
+We recommend using [Visual Studio Code](https://code.visualstudio.com) amd install the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
+
+![Visual Studio Code(./images/vscode.png)]
+
+You can install Visual Studio Code with [Homebrew](https://brew.sh):
+
+```sh
+~$ brew cask install visual-studio-code
+```
