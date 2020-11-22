@@ -1,5 +1,22 @@
 This document provides additional information and examples for OpenCore end-user configuration file format, used to set up the correct functionalities of the macOS operating system and should not be considered a substitute to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
 
+## Repo Clone
+
+To clone the repository, run:
+
+```sh
+~$ git clone https://github.com/axivo/opencore.git
+~$ cd opencore
+```
+
+To clone a specific release, run:
+
+```sh
+~$ git clone -b <release tag> --single-branch https://github.com/axivo/opencore.git
+```
+
+The `<release tag>` can be [1.0.5](/../../releases/tag/1.0.5), for example.
+
 ## Default Settings
 
 There are no `default` values within OpenCore. Only `failsafe`, which tries to reduce the harm on your system when the configuration is corrupted.
