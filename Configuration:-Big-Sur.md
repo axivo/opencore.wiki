@@ -37,9 +37,9 @@ drwxrwxrwx  1 floren  staff   1.0K 19 Nov 17:56 OC
 ~$ cp -a Volumes/EFI/EFI /Volumes/EFI/
 ```
 
-## setup.py
+## File `setup.py`
 
-Create the `setup.py` at the repo root, with following content:
+Create the `setup.py` file at the repo root, with following content:
 
 ```python
 #!/usr/bin/env python
