@@ -86,7 +86,7 @@ The `settings` variable contains a dictionary of custom settings applied to defa
 }
 ```
 
-We will update only the `SMBIOS` and `UpdateSMBIOS` values:
+We will update only the `SMBIOS` and `UpdateSMBIOS` values into `setup.py` file:
 
 ```python
 'PlatformInfo': {
@@ -99,15 +99,38 @@ We will update only the `SMBIOS` and `UpdateSMBIOS` values:
 }
 ```
 
+This will make the default OpenCore settings look like:
+
+```python
+'PlatformInfo': {
+    'Automatic': False,
+    'CustomMemory': False,
+    'DataHub': {},
+    'Generic': {},
+    'Memory': {},
+    'PlatformNVRAM': {},
+    'SMBIOS': {
+        'BoardProduct': 'Mac-7BA5B2D9E42DDD94',
+        'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
+        'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
+    },
+    'UpdateDataHub': False,
+    'UpdateNVRAM': False,
+    'UpdateSMBIOS': True,
+    'UpdateSMBIOSMode': 'Create'
+}
+```
+
 ## File `setup.py`
 
 Create the `setup.py` file containing all required customizations at the repo root, then execute it into a terminal:
 
 ```sh
-~$ cd github/opencore
 ~$ python --version
 Python 2.7.16
-
+~$ git clone https://github.com/axivo/opencore.git
+~$ cd opencore
+~$ vi setup.py
 ~$ python setup.py
 * OpenCore 0.6.3
   - cleaning directory... OK
