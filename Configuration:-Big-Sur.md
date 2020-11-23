@@ -6,7 +6,6 @@ In the learning example listed below, we will create a setup file which implemen
 
 - OpenCanopy implementation on a black boot screen
 - NVMe external disks displayed as internal disks (system specific device path)
-- Night Shift enabled
 
 To create your directory tree and `config.plist`, run:
 
@@ -42,7 +41,7 @@ Volume EFI on /dev/disk0s1 unmounted
 
 ## File `setup.py`
 
-Create the `setup.py` file at the repo root, with following content:
+Please note the following configuration will not allow you to boot into Catalina or Mojave, if you have multiple disks set. Create the `setup.py` file into repo root, with the content listed below:
 
 ```python
 #!/usr/bin/env python
@@ -53,13 +52,7 @@ from opencore.build import OpenCoreBuild
 if __name__ == '__main__':
     build = OpenCoreBuild('Volumes/EFI')
 
-    kexts = [
-        {
-            'project': 'NightShiftEnabler',
-            'repo': 'cdf',
-            'version': '1.0.0'
-        }
-    ]
+    kexts = []
 
     settings = {
         'DeviceProperties': {
