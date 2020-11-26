@@ -7,11 +7,22 @@ In the learning example listed below, we will create a setup file which implemen
 - OpenCanopy implementation on a black boot screen
 - NVMe external disks displayed as internal disks (system specific device path)
 
+## Clone Repo
+
+Clone the repository and create a working branch for your setup:
+
+```sh
+~$ git clone https://github.com/axivo/opencore.git
+~$ cd opencore
+~$ git branch build/big-sur
+~$ git checkout build/big-sur
+```
+
 ## File `setup.py`
 
 See the [global definition](Configuration#file-setuppy), for usage.
 
-Please note the following configuration will not allow you to boot into Catalina or Mojave, if you have multiple disks set. Create the `setup.py` file into repo root:
+Please note the following configuration will not allow you to boot into Catalina or Mojave, if you have multiple disks set. Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode.png)
 
