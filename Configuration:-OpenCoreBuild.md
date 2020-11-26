@@ -59,7 +59,7 @@ Transforms the binary data represented by the hexadecimal string.
 
 - param `string`: String to transform
 
-Example of Hex value transformed into Base64 Data value:
+Example of `Hex` value transformed into `Base64 Data` value:
 
 ![hex to Base64](./images/hex-base64.png)
 
