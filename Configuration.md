@@ -49,7 +49,7 @@ The goal is to make the OpenCore configuration as user-friendly as possible, whi
 
 ### Variable `kexts`
 
-The `kexts` variable contains a list of kexts to be installed. Each kext has a dictionary format which defines the Github project, repo and version. Example of installing `Lilu` and `Whatevergreen` kexts:
+Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. Example of installing `Lilu` and `Whatevergreen` kexts:
 
 ```python
 kexts = [
@@ -66,9 +66,11 @@ kexts = [
 ]
 ```
 
+The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse).
+
 ### Variable `settings`
 
-The `settings` variable contains a dictionary of custom settings applied to default OpenCore values, present into `OpenCoreBuild` class. Example of updating the default `PlatformInfo` settings:
+Contains a list of dictionaries with new properties and values applied to default OpenCore settings. For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs). Example of updating the default `PlatformInfo` settings:
 
 ```python
 'PlatformInfo': {

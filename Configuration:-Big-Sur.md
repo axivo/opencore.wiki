@@ -140,28 +140,11 @@ if __name__ == '__main__':
 
 ## Variable `kexts`
 
-Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. If you want to install `Lilu` and `WhateverGreen` kexts for example, use the following format:
-
-```python
-kexts = [
-    {
-        'project': 'Lilu',
-        'repo': 'acidanthera',
-        'version': '1.4.9'
-    },
-    {
-        'project': 'WhateverGreen',
-        'repo': 'acidanthera',
-        'version': '1.4.4'
-    }
-]
-```
-
-The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse).
+See the [global definition](Configuration#variable-kexts), for usage.
 
 ## Variable `settings`
 
-Contains a list of dictionaries with new properties and values applied to default OpenCore settings. For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
+See the [global definition](Configuration#variable-settings), for usage.
 
 ### Section `DeviceProperties`
 
