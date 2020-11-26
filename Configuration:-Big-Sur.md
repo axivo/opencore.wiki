@@ -138,7 +138,30 @@ if __name__ == '__main__':
     build.run_misc_tasks()
 ```
 
-## Settings Explained
+## Variable `kexts`
+
+Contains a list of kext dictionaries. If you want to install Lilu and Whatevergreen kexts, use the following format:
+
+```python
+kexts = [
+    {
+        'project': 'Lilu',
+        'repo': 'acidanthera',
+        'version': '1.4.9'
+    },
+    {
+        'project': 'Whatevergreen',
+        'repo': 'acidanthera',
+        'version': '1.4.9'
+    }
+]
+```
+
+The `project`, `repo` and `version` keys define the Github download link for each specified specifc kext.
+
+## Variable `settings`
+
+Contains a list of dictionaries with new properties and values applied to default OpenCore settimgs.
 
 For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
 
