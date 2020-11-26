@@ -4,7 +4,7 @@ This document provides additional information and examples for OpenCore end-user
 
 We recommend using [Visual Studio Code](https://code.visualstudio.com) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
 
-![Visual Studio Code](./images/vscode.png)
+![Visual Studio Code](./images/vscode-setup.png)
 
 You can install Visual Studio Code with [Homebrew](https://brew.sh):
 
