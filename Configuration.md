@@ -66,7 +66,7 @@ kexts = [
 ]
 ```
 
-The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse).
+The `project`, `repo` and `version` keys defines the Github download link for [each specified kext](Configuration%3A-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse).
 
 ### Variable `settings`
 
