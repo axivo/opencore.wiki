@@ -93,7 +93,7 @@ We will update only the `SMBIOS` and `UpdateSMBIOS` property values, into `setup
 ```python
 'PlatformInfo': {
     'SMBIOS': {
-        'BoardProduct': 'Mac-7BA5B2D9E42DDD94',
+        'BoardProduct': 'Mac-27AD2F918AE68F61',
         'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
         'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
     },
@@ -112,7 +112,7 @@ This will make the default `PlatformInfo` section settings look like:
     'Memory': {},
     'PlatformNVRAM': {},
     'SMBIOS': {
-        'BoardProduct': 'Mac-7BA5B2D9E42DDD94',
+        'BoardProduct': 'Mac-27AD2F918AE68F61',
         'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
         'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
     },
