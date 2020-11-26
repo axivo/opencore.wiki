@@ -88,7 +88,7 @@ Contains a list of dictionaries with new properties and values applied to defaul
 }
 ```
 
-We will update only the `SMBIOS` and `UpdateSMBIOS` property values into `setup.py` file:
+We will update only the `SMBIOS` and `UpdateSMBIOS` property values, into `setup.py` file:
 
 ```python
 'PlatformInfo': {
