@@ -149,3 +149,19 @@ Device properties are part of the IODeviceTree (gIODT) plane of macOS I/O Regist
 #### Property `Add`
 
 In this example, we change the device properties of two NVMe drives from `external` to `internal`. We use [`build.unhexlify()` method](Configuration%3A-OpenCoreBuild#method-unhexlifyself-string) to transform the `Hex` value into a `Base64 Data` value and insert it into `config.plist` file.
+
+The following dictionary format is used:
+
+```
+'DeviceProperties': {
+    'Add': {
+        'Device Path': {
+            'built-in': build.unhexlify('00')
+        }
+    }
+}
+```
+
+You can find the `Device Path` with [Hackintool](../../../headkaze/Hackintool):
+
+![Device Path](./images/hackintool-device-path.png)
