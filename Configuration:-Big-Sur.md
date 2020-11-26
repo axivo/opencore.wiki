@@ -152,7 +152,7 @@ In this example, we change the device properties of two NVMe drives from `extern
 
 The following dictionary format is used:
 
-```
+```python
 'DeviceProperties': {
     'Add': {
         'Device Path': {
