@@ -1,6 +1,6 @@
 This wiki page will detail the required steps needed to generate a basic OpenCore tree and configuration for macOS Big Sur operating system.
 
-## Setup
+## Configuration Setup
 
 In the learning example listed below, we will create a setup file which implements the following customizations:
 
