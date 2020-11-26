@@ -24,11 +24,11 @@ Create a working branch for your setup:
 
 See the [global definition](Configuration#file-setuppy), for usage.
 
-Please note the following configuration will not allow you to boot into Catalina or Mojave, if you have multiple disks set. Start by editing the `setup.py` file into repo root:
+Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-Code example:
+Code example, please note the following configuration will not allow you to boot into Catalina or Mojave if you have multiple disks set:
 
 ```python
 #!/usr/bin/env python
