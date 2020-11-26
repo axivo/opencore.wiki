@@ -132,7 +132,7 @@ The following dictionary format is used:
 
 The above dictionary code will generate into following `config.plist` code:
 
-```plist
+```xml
 <key>DeviceProperties</key>
 <dict>
     <key>Add</key>
