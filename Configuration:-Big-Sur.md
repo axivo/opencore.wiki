@@ -165,3 +165,19 @@ The following dictionary format is used:
 You can find the `Device Path` with [Hackintool](../../../headkaze/Hackintool):
 
 ![Device Path](./images/hackintool-device-path.png)
+
+### Section `Kernel`
+
+TODO
+
+### Section `Misc`
+
+TODO
+
+### Section `NVRAM`
+
+TODO
+
+### Section `PlatformInfo`
+
+TODO
