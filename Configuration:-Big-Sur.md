@@ -9,7 +9,9 @@ In the learning example listed below, we will create a setup file which implemen
 
 ## Clone Repo
 
-Clone the repository and create a working branch for your setup:
+See the [global definition](Configuration#repo-clone), for usage.
+
+Create a working branch for your setup:
 
 ```sh
 ~$ git clone https://github.com/axivo/opencore.git
