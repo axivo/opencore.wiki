@@ -130,6 +130,24 @@ The following dictionary format is used:
 }
 ```
 
+The above dictionary code will generate into following `config.plist` code:
+
+```plist
+<key>DeviceProperties</key>
+<dict>
+    <key>Add</key>
+    <dict>
+        <key>Device Path</key>
+        <dict>
+            <key>built-in</key>
+            <data>
+            AA==
+            </data>
+        </dict>
+    </dict>
+</dict>
+```
+
 You can find the `Device Path` with [Hackintool](../../../headkaze/Hackintool):
 
 ![Device Path](./images/hackintool-device-path.png)
