@@ -140,7 +140,7 @@ if __name__ == '__main__':
 
 ## Variable `kexts`
 
-Contains a list of kext dictionaries, to be added into EFI tree. If you want to install `Lilu` and `WhateverGreen` kexts for example, use the following format:
+Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. If you want to install `Lilu` and `WhateverGreen` kexts for example, use the following format:
 
 ```python
 kexts = [
