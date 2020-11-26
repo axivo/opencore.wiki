@@ -13,6 +13,29 @@ To create your directory tree and `config.plist`, run:
 ~$ python setup.py
 ```
 
+This will create the following tree, with all required files:
+
+```
+Volumes
+└── EFI
+    └── EFI
+        ├── BOOT
+        └── OC
+            ├── ACPI
+            ├── Bootstrap
+            ├── config.plist
+            ├── Drivers
+            ├── Kexts
+            │   ├── AppleMCEReporterDisabler.kext
+            │   │   └── Contents
+            ├── Resources
+            │   ├── Audio
+            │   ├── Font
+            │   ├── Image
+            │   └── Label
+            └── Tools
+```
+
 Once the directory tree is created, update the EFI contents where your OpenCore based operating system resides:
 
 ```sh
