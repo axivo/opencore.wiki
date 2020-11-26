@@ -150,14 +150,14 @@ kexts = [
         'version': '1.4.9'
     },
     {
-        'project': 'Whatevergreen',
+        'project': 'WhateverGreen',
         'repo': 'acidanthera',
-        'version': '1.4.9'
+        'version': '1.4.4'
     }
 ]
 ```
 
-The `project`, `repo` and `version` keys define the Github download link for each specified specifc kext.
+The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse).
 
 ## Variable `settings`
 
