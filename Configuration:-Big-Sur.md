@@ -117,4 +117,12 @@ if __name__ == '__main__':
 
 ## Settings Explained
 
-TODO
+For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
+
+### Section `DeviceProperties`
+
+Device properties are part of the IODeviceTree (gIODT) plane of macOS I/O Registry.
+
+#### Property `Add`
+
+In this example, we change the device properties of two NVMe drives from `external` to `internal`. we use [`build.unhexlify()` method](Configuration%3A-OpenCoreBuild#method-unhexlifyself-string) to transform the Hex value into a Base64 Data value and insert it into `config.plist` file.
