@@ -70,7 +70,7 @@ The `project`, `repo` and `version` keys define the Github download link for [ea
 
 ### Variable `settings`
 
-Contains a list of dictionaries with new properties and values applied to default OpenCore settings. For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs). Example of updating the default `PlatformInfo` settings:
+Contains a list of dictionaries with new properties and values applied to default OpenCore settings. For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs). Example of updating the default `PlatformInfo` section settings:
 
 ```python
 'PlatformInfo': {
@@ -88,7 +88,7 @@ Contains a list of dictionaries with new properties and values applied to defaul
 }
 ```
 
-We will update only the `SMBIOS` and `UpdateSMBIOS` values into `setup.py` file:
+We will update only the `SMBIOS` and `UpdateSMBIOS` property values into `setup.py` file:
 
 ```python
 'PlatformInfo': {
@@ -101,7 +101,7 @@ We will update only the `SMBIOS` and `UpdateSMBIOS` values into `setup.py` file:
 }
 ```
 
-This will make the default OpenCore `PlatformInfo` settings look like:
+This will make the default `PlatformInfo` section settings look like:
 
 ```python
 'PlatformInfo': {
