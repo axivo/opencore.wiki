@@ -125,33 +125,57 @@ This will make the default OpenCore `PlatformInfo` settings look like:
 
 ## File `setup.py`
 
-Create the `setup.py` file containing all required customizations at the repo root, then execute it into a terminal:
+To create your directory tree and `config.plist`, run:
 
 ```sh
-~$ python --version
-Python 2.7.16
-~$ git clone https://github.com/axivo/opencore.git
-~$ cd opencore
-~$ vi setup.py
 ~$ python setup.py
-* OpenCore 0.6.3
-  - cleaning directory... OK
-  - downloading component... OK
-  - building files structure... OK
-  - cleaning directory... OK
-  - installing AppleMCEReporterDisabler... OK
-  - copying OcBinaryData files... OK
-* Lilu 1.4.9
-  - downloading component... OK
-  - building files structure... OK
-* NightShiftEnabler 1.0.0
-  - downloading component... OK
-  - building files structure... OK
-* WhateverGreen 1.4.4
-  - downloading component... OK
-  - building files structure... OK
-* OpenCore Configuration
-  - generating config.plist... OK
-* Miscellaneous
-  - fixing file permissions... OK
+```
+
+This will create the following tree, with all required files:
+
+```
+Volumes
+└── EFI
+    └── EFI
+        ├── BOOT
+        └── OC
+            ├── ACPI
+            ├── Bootstrap
+            ├── config.plist
+            ├── Drivers
+            ├── Kexts
+            │   ├── AppleMCEReporterDisabler.kext
+            │   │   └── Contents
+            ├── Resources
+            │   ├── Audio
+            │   ├── Font
+            │   ├── Image
+            │   └── Label
+            └── Tools
+```
+
+Once the directory tree is created, update the EFI contents where your OpenCore based operating system resides:
+
+```sh
+~$ diskutil list /dev/disk0
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *500.1 GB   disk0
+   1:                        EFI ⁨EFI⁩                     209.7 MB   disk0s1
+   2:                 Apple_APFS ⁨Container disk2⁩         499.9 GB   disk0s2
+
+~$ sudo diskutil mount /dev/disk0s1
+Password:
+Volume EFI on /dev/disk0s1 mounted
+
+~$ ls -lh /Volumes/EFI/EFI
+total 3
+drwxrwxrwx  1 floren  staff   512B 19 Nov 17:56 BOOT
+drwxrwxrwx  1 floren  staff   1.0K 19 Nov 17:56 OC
+
+~$ rm -rf /Volumes/EFI/EFI
+~$ cp -a Volumes/EFI/EFI /Volumes/EFI/
+
+~$ sudo diskutil unmount /dev/disk0s1
+Volume EFI on /dev/disk0s1 unmounted
 ```
