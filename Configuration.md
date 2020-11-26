@@ -91,13 +91,15 @@ Contains a list of dictionaries with new properties and values applied to defaul
 We will update only the `SMBIOS` and `UpdateSMBIOS` property values, into `setup.py` file:
 
 ```python
-'PlatformInfo': {
-    'SMBIOS': {
-        'BoardProduct': 'Mac-27AD2F918AE68F61',
-        'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
-        'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
-    },
-    'UpdateSMBIOS': True
+settings = {
+    'PlatformInfo': {
+        'SMBIOS': {
+            'BoardProduct': 'Mac-27AD2F918AE68F61',
+            'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
+            'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
+        },
+        'UpdateSMBIOS': True
+    }
 }
 ```
 
