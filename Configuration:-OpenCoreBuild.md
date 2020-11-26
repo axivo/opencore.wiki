@@ -2,11 +2,11 @@ This wiki page will detail the `OpenCoreBuild` class and methods used to generat
 
 ## Class `OpenCoreBuild`
 
-OpenCoreBuild generates the EFI tree and config.plist file.
+Generates the EFI tree and config.plist file.
 
 ### Method `__init__(self, directory)`
 
-Constructs a new 'OpenCoreBuild' object.
+Constructs a new `OpenCoreBuild` object.
 
 - param `directory`: Path of the build directory
 
