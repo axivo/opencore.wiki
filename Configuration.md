@@ -49,7 +49,7 @@ The goal is to make the OpenCore configuration as user-friendly as possible, whi
 
 ### Variable `kexts`
 
-Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. Example of installing `Lilu` and `Whatevergreen` kexts:
+Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. Example of installing `Lilu` and `WhateverGreen` kexts:
 
 ```python
 kexts = [
