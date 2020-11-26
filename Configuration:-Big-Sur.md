@@ -9,6 +9,8 @@ In the learning example listed below, we will create a setup file which implemen
 
 ## File `setup.py`
 
+See the [global definition](Configuration#file-setuppy), for usage.
+
 Please note the following configuration will not allow you to boot into Catalina or Mojave, if you have multiple disks set. Create the `setup.py` file into repo root, with the content listed below:
 
 ```python
