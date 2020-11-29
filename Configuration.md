@@ -33,11 +33,11 @@ The `<release tag>` can be [1.0.5](./../releases/tag/1.0.5), for example.
 
 The following OpenCore components are installed by default:
 
-- [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
-- [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
-  - [OcBinaryData](https://github.com/acidanthera/OcBinaryData), needed for OpenCanopy
+- [AppleMCEReporterDisabler](../../../acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
+- [OpenCorePkg](../../../acidanthera/OpenCorePkg)
+  - [OcBinaryData](../../../acidanthera/OcBinaryData), needed for OpenCanopy
 
-OpenCanopy is a graphical OpenCore user interface that runs in `External PickerMode` and relies on `OpenCorePkg OcBootManagementLib`, similar to the built-in text interface. See the [bugtracker issue](https://github.com/acidanthera/bugtracker/issues/759) details for current development status.
+OpenCanopy is a graphical OpenCore user interface that runs in `External PickerMode` and relies on `OpenCorePkg OcBootManagementLib`, similar to the built-in text interface. See the [bugtracker issue](../../../acidanthera/bugtracker/issues/759) details for current development status.
 
 ## Default Settings
 
