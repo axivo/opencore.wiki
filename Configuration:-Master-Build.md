@@ -23,8 +23,8 @@ If current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.6
 
 ~$ ls -lh Binaries
 total 13168
--rw-r--r--  1 floren  staff   3.6M 28 Nov 23:41 OpenCore-0.6.4-DEBUG.zip
--rw-r--r--  1 floren  staff   2.8M 28 Nov 23:42 OpenCore-0.6.4-RELEASE.zip
+-rw-r--r--  1 floren  staff   3.6M 28 Nov 13:41 OpenCore-0.6.4-DEBUG.zip
+-rw-r--r--  1 floren  staff   2.8M 28 Nov 13:42 OpenCore-0.6.4-RELEASE.zip
 ```
 
 To generate a basic OpenCore tree and configuration using the new binary, execute the following steps:
