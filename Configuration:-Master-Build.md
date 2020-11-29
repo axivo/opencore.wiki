@@ -27,13 +27,17 @@ total 13168
 -rw-r--r--  1 floren  staff   2.8M 28 Nov 23:42 OpenCore-0.6.4-RELEASE.zip
 ```
 
-To generate a basic OpenCore tree and configuration using the new binary, create a new branch:
+To generate a basic OpenCore tree and configuration using the new binary, use the following steps:
 
-```sh
-~$ git clone https://github.com/axivo/opencore.git
-~$ cd opencore
-~$ git branch build/oc-0.6.4
-~$ git checkout build/oc-0.6.4
-```
+- Create a new branch:
 
-Copy the new binary into [`opencore/files` directory](../../opencore/tree/master/files), update the `OpenCoreBuild` `self.version` variable from `0.6.3` to `0.6.4` in [`opencore/build.py` file](../../opencore/blob/master/opencore/build.py) and run the `python setup.py` command.
+    ```sh
+    ~$ git clone https://github.com/axivo/opencore.git
+    ~$ cd opencore
+    ~$ git branch build/oc-0.6.4
+    ~$ git checkout build/oc-0.6.4
+    ```
+
+- Copy the new binary into [`opencore/files` directory](../../opencore/tree/master/files)
+- Update the `OpenCoreBuild` `self.version` variable from `0.6.3` to `0.6.4` in [`opencore/build.py` file](../../opencore/blob/master/opencore/build.py)
+- Run the `python setup.py` command
