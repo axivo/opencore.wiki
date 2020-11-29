@@ -2,7 +2,7 @@ This wiki page will detail the required steps to generate the latest OpenCore (m
 
 ## Master Build
 
-There are cases where advanced users want to experiment with new OpenCore features available only in master repo. To build the latest OpenCore release from master, you will need to install the the following dependencies:
+There are cases where advanced users want to experiment with new OpenCore features available only in master repo. To build the latest OpenCore release from master, you will need to install the following dependencies:
 
 - acpica
 - mtoc
