@@ -14,7 +14,7 @@ You can install them with [Homebrew](https://brew.sh):
 ~$ brew install acpica mtoc nasm
 ```
 
-If the current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.6.3`, the master build version will be the next scheduled release (e.g. `0.6.4`). Clone the OpenCore repo and build the binaries:
+If the current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.6.3`, the master build version will be the next scheduled release, for example `0.6.4`. Clone the OpenCore repo and build the binaries:
 
 ```sh
 ~$ git clone https://github.com/acidanthera/OpenCorePkg.git
