@@ -36,6 +36,6 @@ To generate a basic OpenCore tree and configuration using the new binary, execut
     ~$ git branch build/oc-0.6.4
     ~$ git checkout build/oc-0.6.4
     ```
-- Copy the new binary into [`opencore/files` directory](../../opencore/tree/master/files)
-- Update the `OpenCoreBuild` `self.version` variable from `0.6.3` to `0.6.4`, in [`opencore/build.py` file](../../opencore/blob/master/opencore/build.py)
+- Copy the new binary into [`opencore/files`](../../opencore/tree/master/files) directory
+- Update the `OpenCoreBuild` `self.version` variable from `0.6.3` to `0.6.4`, in [`opencore/build.py`](../../opencore/blob/master/opencore/build.py) file
 - Run the `python setup.py` command
