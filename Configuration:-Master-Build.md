@@ -27,7 +27,7 @@ total 13168
 -rw-r--r--  1 floren  staff   2.8M 28 Nov 23:42 OpenCore-0.6.4-RELEASE.zip
 ```
 
-To generate a basic OpenCore tree and configuration using the new binary, use the following steps:
+To generate a basic OpenCore tree and configuration using the new binary, execute the following steps:
 
 - Create a new branch:
     ```sh
