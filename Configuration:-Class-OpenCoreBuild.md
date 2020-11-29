@@ -45,6 +45,7 @@ Builds the kext files structure.
 Builds the OpenCore files structure.
 
 - param `version`: Project version
+- param `debug`: Install DEBUG release
 
 ### Method `print_bold(self, string)`
 
@@ -75,6 +76,11 @@ Updates existing settings with new settings.
 
 Generates the OpenCore configuration file.
 
-### Method `write_tree(self, kexts)`
+- param `settings`: Settings to update
+
+### Method `write_tree(self, kexts, debug=False)`
 
 Generates the OpenCore files structure.
+
+- param `kexts`: List of kexts to be installed
+- param `debug`: Install DEBUG release
