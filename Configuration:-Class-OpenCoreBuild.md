@@ -1,4 +1,4 @@
-This wiki page will detail the `OpenCoreBuild` class and methods used to generate the OpenCore tree and configuration for macOS.
+This wiki page will detail the `opencore/build.py` `OpenCoreBuild` class and methods, used to generate the OpenCore tree and configuration for macOS.
 
 ## Class `OpenCoreBuild`
 
@@ -23,12 +23,13 @@ Copies directories and files recursively.
 - param `source`: Source path
 - param `destination`: Destination path
 
-### Method `extract_files(self, file, directory)`
+### Method `extract_files(self, file, directory, local=False)`
 
 Extracts the contents of a zip file directly from Internet.
 
 - param `file`: File name
 - param `directory`: Directory name where file will be extracted
+- param `local`: Local file will be extracted
 
 ### Method `install_kext(self, repo, project, version, debug=False)`
 
