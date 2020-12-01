@@ -114,7 +114,7 @@ See the [global definition](Configuration#variable-settings), for usage.
 
 Device properties are part of the IODeviceTree (gIODT) plane of macOS I/O Registry.
 
-#### Property `Add`
+#### Property `DeviceProperties` `Add`
 
 In this example, we change the device properties of two NVMe drives from `external` to `internal`. We use [`build.unhexlify()` method](Configuration%3A-OpenCoreBuild#method-unhexlifyself-string) to transform the `Hex` value into a `Base64 Data` value and insert it into `config.plist` file.
 
@@ -154,7 +154,35 @@ You can find the `Device Path` with [Hackintool](../../../headkaze/Hackintool):
 
 ### Section `Kernel`
 
-TODO
+This section allows to apply different kinds of kernelspace modifications on Apple Kernel ([XNU](https://opensource.apple.com/source/xnu)).
+
+#### Property `Kernel` `Add`
+
+In this example, we load selected kernel drivers from `/OC/Kexts` directory:
+
+```python
+'Kernel': {
+    'Add': build.configure_kexts([i['project'] for i in kexts])
+}
+```
+
+#### Property `Kernel` `Emulate`
+
+In this example we emulate select hardware in kernelspace via the following parameters:
+
+- `Cpuid1Data` enables support of a CPU model that is not yet supported by a specific version of macOS which usually is old
+- `Cpuid1Mask` is a bit mask of active bits in `Cpuid1Data`
+- `DummyPowerManagement` disables `AppleIntelCpuPowerManagement`
+
+```python
+'Kernel': {
+    'Emulate': {
+        'Cpuid1Data': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
+        'Cpuid1Mask': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00'),
+        'DummyPowerManagement': False
+    }
+}
+```
 
 ### Section `Misc`
 
