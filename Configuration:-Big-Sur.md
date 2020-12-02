@@ -195,9 +195,7 @@ Since there is nothing defined into `kexts` variable, the above dictionary code 
 
 #### Property `Kernel` `Emulate`
 
-In this example we emulate select hardware in kernelspace via the following parameters:
-
-- `DummyPowerManagement` disables `AppleIntelCpuPowerManagement`
+In this example, we set the failsafe `DummyPowerManagement` value to `False`, making sure `AppleIntelCpuPowerManagement` is enabled:
 
 ```python
 'Kernel': {
