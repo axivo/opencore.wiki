@@ -55,8 +55,6 @@ if __name__ == '__main__':
         'Kernel': {
             'Add': build.configure_kexts([i['project'] for i in kexts]),
             'Emulate': {
-                'Cpuid1Data': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
-                'Cpuid1Mask': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00'),
                 'DummyPowerManagement': False
             }
         },
@@ -166,22 +164,60 @@ In this example, we load selected kernel drivers from `/OC/Kexts` directory:
 }
 ```
 
+Since there is nothing defined into `kexts` variable, the above dictionary code will generate into following `config.plist` code:
+
+```xml
+<key>Kernel</key>
+<dict>
+    <key>Add</key>
+    <array>
+        <dict>
+            <key>Arch</key>
+            <string>x86_64</string>
+            <key>BundlePath</key>
+            <string>AppleMCEReporterDisabler.kext</string>
+            <key>Comment</key>
+            <string></string>
+            <key>Enabled</key>
+            <true/>
+            <key>ExecutablePath</key>
+            <string></string>
+            <key>MaxKernel</key>
+            <string></string>
+            <key>MinKernel</key>
+            <string></string>
+            <key>PlistPath</key>
+            <string>Contents/Info.plist</string>
+        </dict>
+    </array>
+</dict>
+```
+
 #### Property `Kernel` `Emulate`
 
 In this example we emulate select hardware in kernelspace via the following parameters:
 
-- `Cpuid1Data` enables support of a CPU model that is not yet supported by a specific version of macOS which usually is old
-- `Cpuid1Mask` is a bit mask of active bits in `Cpuid1Data`
 - `DummyPowerManagement` disables `AppleIntelCpuPowerManagement`
 
 ```python
 'Kernel': {
     'Emulate': {
-        'Cpuid1Data': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
-        'Cpuid1Mask': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00'),
         'DummyPowerManagement': False
     }
 }
+```
+
+The above dictionary code will generate into following `config.plist` code:
+
+```xml
+<key>Kernel</key>
+<dict>
+    <key>Emulate</key>
+    <dict>
+        <key>DummyPowerManagement</key>
+        <false/>
+    </dict>
+</dict>
 ```
 
 ### Section `Misc`
