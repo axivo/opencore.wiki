@@ -69,7 +69,7 @@ if __name__ == '__main__':
             'Add': {
                 '4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14': {
                     'DefaultBackgroundColor': build.unhexlify('00 00 00 00'),
-                    'UIScale': build.unhexlify('01')
+                    'UIScale': build.unhexlify('02')
                 },
                 '7C436110-AB2A-4BBB-A880-FE41995C9F82': {
                     'run-efi-updater': 'No'
