@@ -9,7 +9,7 @@ We recommend using [Visual Studio Code](https://code.visualstudio.com) with the 
 You can install Visual Studio Code with [Homebrew](https://brew.sh):
 
 ```sh
-~$ brew cask install visual-studio-code
+~$ brew install --cask visual-studio-code
 ```
 
 ## Repo Clone
