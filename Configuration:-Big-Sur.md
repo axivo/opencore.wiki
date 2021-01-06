@@ -146,7 +146,7 @@ The above dictionary code will generate into following `config.plist` code:
 
 You can find the `Device Path` with [Hackintool](../../../headkaze/Hackintool):
 
-![Device Path](./images/hackintool-device-path.png)
+![Device Path](./images/hackintool-device-path-ssd.png)
 
 ### Section `Kernel`
 
