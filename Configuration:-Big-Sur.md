@@ -102,10 +102,6 @@ if __name__ == '__main__':
     build.run_misc_tasks()
 ```
 
-## Variable `kexts`
-
-See the [global definition](Configuration#variable-kexts), for usage.
-
 ## Variable `settings`
 
 See the [global definition](Configuration#variable-settings), for usage.
