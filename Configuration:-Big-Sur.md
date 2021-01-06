@@ -7,6 +7,12 @@ In the learning example listed below, we will create a setup file which implemen
 - OpenCanopy implementation on a black boot screen
 - NVMe external disks displayed as internal disks (system specific device path)
 
+The following components will be installed:
+
+- [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
+- [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
+  - [OcBinaryData](https://github.com/acidanthera/OcBinaryData), needed for OpenCanopy
+
 ## Clone Repo
 
 See the [global definition](Configuration#repo-clone), for usage.
@@ -38,8 +44,7 @@ from opencore.build import OpenCoreBuild
 
 if __name__ == '__main__':
     build = OpenCoreBuild('Volumes/EFI')
-
-    kexts = []
+    build.write_tree()
 
     settings = {
         'DeviceProperties': {
@@ -53,7 +58,6 @@ if __name__ == '__main__':
             }
         },
         'Kernel': {
-            'Add': build.configure_kexts([i['project'] for i in kexts]),
             'Emulate': {
                 'DummyPowerManagement': False
             }
@@ -94,8 +98,6 @@ if __name__ == '__main__':
             'UpdateSMBIOS': True
         }
     }
-
-    build.write_tree(kexts)
     build.write_plist(settings)
     build.run_misc_tasks()
 ```

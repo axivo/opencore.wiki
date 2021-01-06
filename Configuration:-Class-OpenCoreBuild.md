@@ -9,6 +9,7 @@ Generates the EFI tree and `config.plist` file.
 Constructs a new `OpenCoreBuild` object.
 
 - param `directory`: Path of the build directory
+- param `kexts`: List of kexts to be installed
 
 ### Method `configure_kexts(self, kexts=[])`
 
@@ -76,11 +77,10 @@ Updates existing settings with new settings.
 
 Generates the OpenCore configuration file.
 
-- param `settings`: Settings to update
+- param `settings`: Settings to be updated
 
-### Method `write_tree(self, kexts, debug=False)`
+### Method `write_tree(self, debug=False)`
 
 Generates the OpenCore files structure.
 
-- param `kexts`: List of kexts to be installed
 - param `debug`: Install DEBUG release
