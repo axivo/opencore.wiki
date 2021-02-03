@@ -199,6 +199,14 @@ The above dictionary code will generate into following `config.plist` code:
 <dict>
     <key>Emulate</key>
     <dict>
+        <key>Cpuid1Data</key>
+        <data>
+        AAAAAAAAAAAAAACAAAAAAA==
+        </data>
+        <key>Cpuid1Mask</key>
+        <data>
+        AAAAAAAAAAAAAACAAAAAAA==
+        </data>
         <key>DummyPowerManagement</key>
         <false/>
     </dict>
