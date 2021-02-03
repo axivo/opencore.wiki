@@ -2,7 +2,7 @@ This documentation is presented as a learning tool, allowing you to quickly gene
 
 ## Discussion
 
-- [MacRumors.com](https://forums.macrumors.com/threads/2207814/), legacy Apple hardware
+- [MacRumors.com](https://forums.macrumors.com/threads/2283200/), legacy Apple hardware
 
 ## Requirements
 
