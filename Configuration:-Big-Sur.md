@@ -7,6 +7,7 @@ In the learning example listed below, we will create a setup file which implemen
 - OpenCanopy implementation on a black boot screen
 - Pulse RX580 GPU hardware acceleration support, through iMacPro hybridization (system specific device path)
 - NVMe external disks displayed as internal disks (system specific device path)
+- Software Updates enabled (VMM flag set to On with `Cpuid1Mask`)
 - Night Shift enabled
 
 The following components will be installed:
@@ -87,6 +88,8 @@ if __name__ == '__main__':
         },
         'Kernel': {
             'Emulate': {
+                'Cpuid1Data': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
+                'Cpuid1Mask': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
                 'DummyPowerManagement': False
             }
         },
@@ -177,11 +180,13 @@ This section allows to apply different kinds of kernelspace modifications on App
 
 #### Property `Kernel` `Emulate`
 
-In this example, we set the failsafe `DummyPowerManagement` value to `False`, making sure `AppleIntelCpuPowerManagement` is enabled:
+In this example, we set the Sequence of EAX, EBX, ECX, EDX values to replace CPUID call in XNU kernel (`Cpuid1Data`), the bit mask of active bits in `Cpuid1Data` (`Cpuid1Mask`) and failsafe `DummyPowerManagement` value to `False`, making sure `AppleIntelCpuPowerManagement` is enabled:
 
 ```python
 'Kernel': {
     'Emulate': {
+        'Cpuid1Data': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
+        'Cpuid1Mask': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
         'DummyPowerManagement': False
     }
 }
