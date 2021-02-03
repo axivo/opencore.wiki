@@ -180,7 +180,7 @@ This section allows to apply different kinds of kernelspace modifications on App
 
 #### Property `Kernel` `Emulate`
 
-In this example, we set the Sequence of EAX, EBX, ECX, EDX values to replace CPUID call in XNU kernel (`Cpuid1Data`), the bit mask of active bits in `Cpuid1Data` (`Cpuid1Mask`) and failsafe `DummyPowerManagement` value to `False`, making sure `AppleIntelCpuPowerManagement` is enabled:
+In this example, we set the sequence of EAX, EBX, ECX, EDX values to replace CPUID call in XNU kernel with `Cpuid1Data` property, the bit mask of active bits in `Cpuid1Data` with `Cpuid1Mask` property and failsafe `DummyPowerManagement` property value to `False`, making sure `AppleIntelCpuPowerManagement` is enabled:
 
 ```python
 'Kernel': {
