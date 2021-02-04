@@ -135,7 +135,7 @@ To create your directory tree and `config.plist`, run:
 
 This will create the following tree, with all required files:
 
-```
+```txt
 Volumes
 └── EFI
     └── EFI
@@ -156,7 +156,13 @@ Volumes
             └── Tools
 ```
 
-Once the directory tree is created, update the EFI contents where your OpenCore based operating system resides:
+You can validate the `config.plist` file with the following command:
+
+```sh
+~$ ./ocvalidate Volumes/EFI/EFI/OC/config.plist
+```
+
+Once the directory tree is created the configuration validated, update the EFI contents where your OpenCore based operating system resides:
 
 ```sh
 ~$ diskutil list /dev/disk0
