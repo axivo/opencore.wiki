@@ -70,59 +70,31 @@ The `project`, `repo` and `version` keys defines the Github download link for [e
 
 ### Variable `settings`
 
-Contains a list of dictionaries with new properties and values applied to default OpenCore settings. For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs). Example of updating the default `PlatformInfo` section settings:
+Contains a list of dictionaries with new properties and values applied to default OpenCore settings. For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
 
-```python
-'PlatformInfo': {
-    'Automatic': False,
-    'CustomMemory': False,
-    'DataHub': {},
-    'Generic': {},
-    'Memory': {},
-    'PlatformNVRAM': {},
-    'SMBIOS': {},
-    'UpdateDataHub': False,
-    'UpdateNVRAM': False,
-    'UpdateSMBIOS': False,
-    'UpdateSMBIOSMode': 'Create'
-}
-```
-
-We will update only the `SMBIOS` and `UpdateSMBIOS` property values, into `setup.py` file:
+Example of updating the `BoardProduct` property value, into `setup.py` file:
 
 ```python
 settings = {
     'PlatformInfo': {
         'SMBIOS': {
-            'BoardProduct': 'Mac-27AD2F918AE68F61',
-            'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
-            'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
-        },
-        'UpdateSMBIOS': True
+            'BoardProduct': 'Mac-27AD2F918AE68F61'
+        }
     }
 }
 ```
 
-This will make the default `PlatformInfo` section settings look like:
+This will add into `config.plist` the following code
 
-```python
-'PlatformInfo': {
-    'Automatic': False,
-    'CustomMemory': False,
-    'DataHub': {},
-    'Generic': {},
-    'Memory': {},
-    'PlatformNVRAM': {},
-    'SMBIOS': {
-        'BoardProduct': 'Mac-27AD2F918AE68F61',
-        'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
-        'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
-    },
-    'UpdateDataHub': False,
-    'UpdateNVRAM': False,
-    'UpdateSMBIOS': True,
-    'UpdateSMBIOSMode': 'Create'
-}
+```xml
+<key>PlatformInfo</key>
+<dict>
+    <key>SMBIOS</key>
+    <dict>
+        <key>BoardProduct</key>
+        <string>Mac-27AD2F918AE68F61</string>
+    </dict>
+</dict>
 ```
 
 ## File `setup.py`
