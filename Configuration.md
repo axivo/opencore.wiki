@@ -118,8 +118,6 @@ Volumes
             ├── config.plist
             ├── Drivers
             ├── Kexts
-            │   ├── AppleMCEReporterDisabler.kext
-            │   │   └── Contents
             ├── Resources
             │   ├── Audio
             │   ├── Font
