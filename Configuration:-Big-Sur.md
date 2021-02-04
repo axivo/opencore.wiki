@@ -89,15 +89,14 @@ if __name__ == '__main__':
         'Kernel': {
             'Emulate': {
                 'Cpuid1Data': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
-                'Cpuid1Mask': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00'),
-                'DummyPowerManagement': False,
-                'MaxKernel': '',
-                'MinKernel': ''
+                'Cpuid1Mask': build.unhexlify('00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00')
             }
         },
         'Misc': {
             'Boot': {
-                'PickerMode': 'External'
+                'PickerMode': 'External',
+                'ShowPicker': True,
+                'Timeout': 10
             }
         },
         'NVRAM': {
