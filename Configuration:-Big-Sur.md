@@ -40,7 +40,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.6.6` code example:
+OpenCore `0.6.6` code example (for latest changes, see [`opencore/examples`](../../opencore/tree/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -139,8 +139,7 @@ if __name__ == '__main__':
                 'BIOSVersion': '9999.0.0.0.0',
                 'BoardProduct': 'Mac-7BA5B2D9E42DDD94'
             },
-            'UpdateDataHub': False,
-            'UpdateNVRAM': False
+            'UpdateSMBIOS': True
         },
         'UEFI': {
             'ConnectDrivers': True,
