@@ -41,7 +41,7 @@ OpenCanopy is a graphical OpenCore user interface that runs in `External PickerM
 
 ## Default Settings
 
-There are no `default` values within OpenCore. Only `failsafe`, which tries to reduce the harm on your system when the configuration is corrupted.
+There are [no `default` values](../../../acidanthera/bugtracker/issues/1477) within OpenCore. Only `failsafe`, which tries to reduce the harm on your system when the configuration is corrupted.
 
 The goal is to make the OpenCore configuration as user-friendly as possible, while understanding the settings to be applied. Therefore, [`OpenCoreBuild` class](Configuration%3A-OpenCoreBuild) contains a list of all OpenCore settings updated by repo maintainers, while `setup.py` contains only a list changed settings. This results in a very compact file, easy to read and understand by end-user.
 
