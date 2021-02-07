@@ -9,6 +9,8 @@ build = OpenCoreBuild('Volumes/EFI')
 build.write_tree(True)
 ```
 
+Setting `debug` variable to `True` will force the usage of `DEBUG` packages for OpenCore and any kexts defined into [`kexts`](Configuration#variable-kexts) variable.
+
 ## OpenCore Master Branch Build
 
 There are cases where advanced users want to experiment with new OpenCore features available only in `master` branch. To build the latest OpenCore release from `master` branch, you will need to install the following dependencies:
