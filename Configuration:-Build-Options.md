@@ -1,5 +1,9 @@
 This wiki page will detail various examples and settings required to generate a custom OpenCore tree and configuration.
 
+## OpenCore Release Build
+
+See the [configuration](Configuration) for `RELEASE` builds.
+
 ## OpenCore Debug Build
 
 By default, the `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use the `DEBUG` packages, set the `debug` variable to `True` into [`write_tree` method](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse):
