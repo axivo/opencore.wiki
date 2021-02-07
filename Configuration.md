@@ -86,7 +86,7 @@ settings = {
 }
 ```
 
-This will add into `config.plist` the following code
+This will add into `config.plist` the following code:
 
 ```xml
 <key>PlatformInfo</key>
