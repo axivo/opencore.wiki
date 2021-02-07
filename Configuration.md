@@ -45,7 +45,7 @@ There are no `default` property values within OpenCore. Only [`failsafe` values]
 
 The goal is to make the OpenCore configuration as user-friendly as possible, while understanding the settings to be applied. Therefore, [`OpenCoreBuild` class](Configuration%3A-OpenCoreBuild) contains a list of all OpenCore `failsafe` settings (updated by repo maintainers), while [`setup.py` configuration file](../../opencore/tree/master/setup.py) contains a list of custom end-user settings to be updated into `config.plist` file.
 
-This results in a very compact file, containing only the chnages to default OpenCore settings, easy to read and understand by end-user.
+This results in a very compact file, containing only the changes to default OpenCore settings, easy to read and understand by end-user.
 
 ## Custom Settings
 
