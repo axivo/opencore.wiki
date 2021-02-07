@@ -77,6 +77,6 @@ if __name__ == '__main__':
     build.run_misc_tasks()
 ```
 
-The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-Class-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse). In case of a custom kext, the file is local, therefore the `repo` key is ignored.
+The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-Class-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse). In case of a custom kext, the file is local, therefore `repo` key is ignored.
 
 See the [global definition](Configuration#variable-kexts), for `kexts` variable usage.
