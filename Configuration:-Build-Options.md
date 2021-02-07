@@ -6,7 +6,7 @@ See the [configuration](Configuration) for `RELEASE` builds.
 
 ## OpenCore Debug Build
 
-By default, `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use `DEBUG` packages, set the [`write_tree`](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse) `debug` variable to `True` into [`setup.py` file](../../opencore/tree/master/setup.py):
+By default, `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use `DEBUG` packages, set the [`write_tree`](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse) `debug` variable to `True` into [`setup.py` configuration file](../../opencore/tree/master/setup.py):
 
 ```python
 build = OpenCoreBuild('Volumes/EFI')
@@ -59,7 +59,7 @@ To generate a basic OpenCore tree and configuration using the new binary, execut
 
 Custom kexts can be created and used by adding them into [`opencore/files`](../../opencore/tree/master/files) directory. The Acidanthera file naming convention must be respected with a `<name>-<version>-<releasetype>.zip` format. Both `RELEASE` and `DEBUG` packages should be generated, in case end-users enable the `debug` build.
 
-To install a custom kext named `LiluBeta-2.0.0-RELEASE.zip`, place the compressed file into [`opencore/files`](../../opencore/tree/master/files) directory and define it into `setup.py` configuration file:
+To install a custom kext named `LiluBeta-2.0.0-RELEASE.zip`, place the compressed file into [`opencore/files`](../../opencore/tree/master/files) directory and define it into [`setup.py` configuration file](../../opencore/tree/master/setup.py):
 
 ```python
 #!/usr/bin/env python
