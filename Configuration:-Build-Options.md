@@ -1,0 +1,82 @@
+This wiki page will detail various examples and settings required to generate a custom OpenCore tree and configuration.
+
+## OpenCore Debug Build
+
+By default, the `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use the `DEBUG` packages, set the `debug` variable to `True` into [`write_tree` method](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse):
+
+```python
+build = OpenCoreBuild('Volumes/EFI')
+build.write_tree(True)
+```
+
+## OpenCore Master Branch Build
+
+There are cases where advanced users want to experiment with new OpenCore features available only in `master` branch. To build the latest OpenCore release from `master` branch, you will need to install the following dependencies:
+
+- acpica
+- mtoc
+- nasm
+
+You can install them with [Homebrew](https://brew.sh):
+
+```sh
+~$ brew install acpica mtoc nasm
+```
+
+If current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.6.3`, `master` branch build version will be the next scheduled release, for example `0.6.4`. Clone the OpenCore repo and build the binaries:
+
+```sh
+~$ git clone https://github.com/acidanthera/OpenCorePkg.git
+~$ cd OpenCorePkg
+~$ IGNORE_MTOC_VERSION=1 sh build_oc.tool
+
+~$ ls -lh Binaries
+total 13168
+-rw-r--r--  1 floren  staff   3.6M 28 Nov 13:41 OpenCore-0.6.4-DEBUG.zip
+-rw-r--r--  1 floren  staff   2.8M 28 Nov 13:42 OpenCore-0.6.4-RELEASE.zip
+```
+
+To generate a basic OpenCore tree and configuration using the new binary, execute the following steps:
+
+- Create a new branch:
+    ```sh
+    ~$ git clone https://github.com/axivo/opencore.git
+    ~$ cd opencore
+    ~$ git branch build/oc-0.6.4
+    ~$ git checkout build/oc-0.6.4
+    ```
+- Copy the new binary into [`opencore/files`](../../opencore/tree/master/files) directory
+- Update the `OpenCoreBuild` `self.version` variable from `0.6.3` to `0.6.4`, in [`opencore/build.py`](../../opencore/blob/master/opencore/build.py) file
+- Run the `python setup.py` command
+
+## Custom Kext Build
+
+Custom kexts can be created and used by adding them into [`opencore/files`](../../opencore/tree/master/files) directory. The Acidanthera file naming convention must be respected with a `<name>-<version>-<releasetype>.zip` format.
+
+To install a custom kext named `LiluBeta-2.0.0-RELEASE.zip`, place the compressed file into [`opencore/files`](../../opencore/tree/master/files) directory and define it into `setup.py` configuration file:
+
+```python
+#!/usr/bin/env python
+
+from opencore.build import OpenCoreBuild
+
+
+if __name__ == '__main__':
+    kexts = [
+        {
+            'project': 'LiluBeta',
+            'repo': 'acidanthera',
+            'version': '2.0.0'
+        }
+    ]
+    build = OpenCoreBuild('Volumes/EFI', kexts)
+    build.write_tree()
+
+    settings = {}
+    build.write_plist(settings)
+    build.run_misc_tasks()
+```
+
+The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-Class-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse). In case of a custom kext, the file is local, therefore the `repo` key is ignored.
+
+See the [global definition](Configuration#variable-kexts), for `kexts` variable usage.
