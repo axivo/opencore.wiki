@@ -6,7 +6,7 @@ See the [configuration](Configuration) for `RELEASE` builds.
 
 ## OpenCore Debug Build
 
-By default, the `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use the `DEBUG` packages, set the [`write_tree`](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse) `debug` variable to `True` into [`setup.py` file](../../opencore/tree/master/setup.py):
+By default, `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use the `DEBUG` packages, set the [`write_tree`](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse) `debug` variable to `True` into [`setup.py` file](../../opencore/tree/master/setup.py):
 
 ```python
 build = OpenCoreBuild('Volumes/EFI')
