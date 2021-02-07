@@ -128,7 +128,7 @@ Volumes
             └── Tools
 ```
 
-To modify the content of your `config.plist` file, simply insert the property keys and values you wish to update, into [`setup.py` configuration file](../../opencore/tree/master/setup.py). For a quick example, see [`opencore/examples`](../../opencore/commits/master/examples directory.
+To modify the content of your `config.plist` file, simply insert the property keys and values you wish to update, into [`setup.py` configuration file](../../opencore/tree/master/setup.py). For a quick example, see [`opencore/examples`](../../opencore/commits/master/examples) directory.
 
 Once the directory tree is created and `config.plist` validated, update the EFI contents where your OpenCore based operating system resides:
 
