@@ -6,7 +6,7 @@ See the [configuration](Configuration) for `RELEASE` builds.
 
 ## OpenCore Debug Build
 
-By default, `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use `DEBUG` packages, set the [`write_tree` `debug` variable](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse) to `True` into [`setup.py` configuration file](../../opencore/tree/master/setup.py):
+By default, `RELEASE` packages are used to build your OpenCore `EFI` tree. If you prefer to use `DEBUG` packages, set the [`write_tree` `debug` variable](Configuration%3A-Class-OpenCoreBuild#method-write_treeself-debugfalse) to `True` into [`setup.py` configuration](../../opencore/tree/master/setup.py) file:
 
 ```python
 build = OpenCoreBuild('Volumes/EFI')
@@ -52,14 +52,33 @@ To generate a basic OpenCore tree and configuration using the new binary, execut
     ~$ git checkout build/oc-0.6.4
     ```
 - Copy the new binary into [`opencore/files`](../../opencore/tree/master/files) directory
-- Update the `OpenCoreBuild` `self.version` variable from `0.6.3` to `0.6.4`, in [`opencore/build.py`](../../opencore/blob/master/opencore/build.py) file
+- Update the `OpenCoreBuild` `version` variable from `0.6.3` to `0.6.4`
 - Run the `python setup.py` command
+
+[`setup.py` configuration](../../opencore/tree/master/setup.py) file example with `build.version` set to `0.6.4`:
+
+```python
+#!/usr/bin/env python
+
+from opencore.build import OpenCoreBuild
+
+
+if __name__ == '__main__':
+    kexts = []
+    build = OpenCoreBuild('Volumes/EFI', kexts)
+    build.version = '0.6.4'
+    build.write_tree()
+
+    settings = {}
+    build.write_plist(settings)
+    build.run_misc_tasks()
+```
 
 ## Custom Kext Build
 
 Custom kexts can be created and used by adding them into [`opencore/files`](../../opencore/tree/master/files) directory. The Acidanthera file naming convention must be respected with a `<name>-<version>-<releasetype>.zip` format. Both `RELEASE` and `DEBUG` packages should be generated, in case end-users enable the `debug` build.
 
-To install a custom kext named `LiluBeta-2.0.0-RELEASE.zip`, place the compressed file into [`opencore/files`](../../opencore/tree/master/files) directory and define it into [`setup.py` configuration file](../../opencore/tree/master/setup.py):
+To install a custom kext named `LiluBeta-2.0.0-RELEASE.zip`, place the compressed file into [`opencore/files`](../../opencore/tree/master/files) directory and define it into [`setup.py` configuration](../../opencore/tree/master/setup.py) file:
 
 ```python
 #!/usr/bin/env python
