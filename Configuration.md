@@ -43,7 +43,7 @@ OpenCanopy is a graphical OpenCore user interface that runs in `External PickerM
 
 There are no `default` property values within OpenCore. Only [`failsafe` values](../../../acidanthera/bugtracker/issues/1477), which tries to reduce the harm on your system when the configuration is corrupted.
 
-The goal is to make the OpenCore configuration as user-friendly as possible, while understanding the settings to be applied. Therefore, [`OpenCoreBuild` class](Configuration%3A-OpenCoreBuild) contains a list of all OpenCore `failsafe` settings (updated by repo maintainers), while [`setup.py` configuration file](../../opencore/tree/master/setup.py) contains a list of custom end-user settings to be updated into `config.plist` file.
+The goal is to make the OpenCore configuration as user-friendly as possible, while understanding the settings to be applied. Therefore, [`OpenCoreBuild` class](Configuration%3A-OpenCoreBuild) contains a list of all OpenCore `failsafe` settings (updated by repo maintainers), while [`setup.py` configuration](../../opencore/tree/master/setup.py) file contains a list of custom end-user settings to be updated into `config.plist` file.
 
 This results in a very compact file, containing only the changes to default OpenCore settings, easy to read and understand by end-user.
 
@@ -128,7 +128,7 @@ Volumes
             └── Tools
 ```
 
-To modify the content of your `config.plist` file, simply insert the property keys and values you wish to update, into [`setup.py` configuration file](../../opencore/tree/master/setup.py). For a quick example, see [`opencore/examples`](../../opencore/tree/master/examples) directory.
+To modify the content of your `config.plist` file, simply insert the property keys and values you wish to update, into [`setup.py` configuration](../../opencore/tree/master/setup.py) file. For a quick example, see [`opencore/examples`](../../opencore/tree/master/examples) directory.
 
 Once the directory tree is created and `config.plist` validated, update the EFI contents where your OpenCore based operating system resides:
 
