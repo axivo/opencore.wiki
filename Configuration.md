@@ -72,7 +72,7 @@ The `project`, `repo` and `version` keys define the Github download link for [ea
 
 ### Variable `settings`
 
-Contains a list of dictionaries with new property keys and values applied to default OpenCore settings. For a detailed explanation of each section, property and value, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
+Contains a list of dictionaries with new property keys and values applied to default OpenCore settings. For a detailed explanation of each section, property keys and values, please refer to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
 
 Example of updating the `BoardProduct` property key with a custom `Mac-27AD2F918AE68F61` value, into `setup.py` file:
 
