@@ -40,7 +40,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.6.6` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.6.7` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -63,7 +63,7 @@ if __name__ == '__main__':
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.4.7'
+            'version': '1.4.8'
         }
     ]
     build = OpenCoreBuild('Volumes/EFI', kexts)
