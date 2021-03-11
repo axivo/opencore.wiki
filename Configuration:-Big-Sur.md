@@ -5,9 +5,9 @@ This wiki page will detail the required steps to generate a basic OpenCore tree 
 In the learning example listed below, we will create a setup file which implements the following customizations:
 
 - OpenCanopy implementation on a black boot screen
-- Pulse RX580 GPU hardware acceleration support, through iMacPro hybridization (system specific device path)
+- Pulse RX580 GPU hardware acceleration support, through iMac Pro hybridization (system specific device path)
 - NVMe external disks displayed as internal disks (system specific device path)
-- Software Updates enabled (VMM flag set to On with `Cpuid1Mask`)
+- Software Updates enabled
 - Night Shift enabled
 
 The following components will be installed:
