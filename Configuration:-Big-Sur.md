@@ -40,7 +40,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.6.7` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.6.8` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -53,7 +53,7 @@ if __name__ == '__main__':
         {
             'project': 'Lilu',
             'repo': 'acidanthera',
-            'version': '1.5.1'
+            'version': '1.5.2'
         },
         {
             'project': 'NightShiftEnabler',
@@ -63,7 +63,7 @@ if __name__ == '__main__':
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.4.8'
+            'version': '1.4.9'
         }
     ]
     build = OpenCoreBuild('Volumes/EFI', kexts)
@@ -104,6 +104,7 @@ if __name__ == '__main__':
                 'ShowPicker': False
             },
             'Security': {
+                'AllowSetDefault': True,
                 'BlacklistAppleUpdate': True,
                 'ExposeSensitiveData': 3,
                 'ScanPolicy': 0,
@@ -135,6 +136,10 @@ if __name__ == '__main__':
             'UpdateSMBIOS': True
         },
         'UEFI': {
+            'AppleInput': {
+                'AppleEvent': 'Builtin',
+                'CustomDelays': 'Disabled'
+            },
             'ConnectDrivers': True,
             'Drivers': [
                 'ExFatDxeLegacy.efi',
