@@ -7,14 +7,14 @@ In the learning example listed below, we will create a setup file which implemen
 - OpenCanopy implementation on a black boot screen
 - Pulse RX580 GPU hardware acceleration support, through iMac Pro hybridization (system specific device path)
 - NVMe external disks displayed as internal disks (system specific device path)
+- Night Shift enabled with `SidecarFixup` Lilu plugin
 - Software Updates enabled
-- Night Shift enabled
 
 The following components will be installed:
 
 - [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
 - [Lilu](https://github.com/acidanthera/Lilu)
-  - [NightShiftEnabler](https://github.com/cdf/NightShiftEnabler)
+  - [SidecarFixup](https://github.com/acidanthera/SidecarFixup)
   - [WhateverGreen](https://github.com/acidanthera/WhateverGreen)
 - [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
   - [OcBinaryData](https://github.com/acidanthera/OcBinaryData), needed for OpenCanopy
@@ -40,7 +40,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.6.9` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.7.1` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -53,17 +53,17 @@ if __name__ == '__main__':
         {
             'project': 'Lilu',
             'repo': 'acidanthera',
-            'version': '1.5.3'
+            'version': '1.5.4'
         },
         {
-            'project': 'NightShiftEnabler',
-            'repo': 'cdf',
-            'version': '1.1.0'
+            'project': 'SidecarFixup',
+            'repo': 'acidanthera',
+            'version': '1.0.2'
         },
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.4.9'
+            'version': '1.5.1'
         }
     ]
     build = OpenCoreBuild('Volumes/EFI', kexts)
