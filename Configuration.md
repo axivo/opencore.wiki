@@ -49,7 +49,7 @@ This results in a very compact file, containing only the changes to default Open
 
 ## Custom Settings
 
-For additional information, see the [Build Options](Configuration%3A-CBuild-Options) documentation.
+For additional information, see the [Build Options](Configuration%3A-Build-Options) documentation.
 
 ### Variable `kexts`
 
