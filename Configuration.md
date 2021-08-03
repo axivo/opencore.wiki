@@ -49,6 +49,8 @@ This results in a very compact file, containing only the changes to default Open
 
 ## Custom Settings
 
+For additional information, see the [Build Options](Configuration%3A-CBuild-Options) documentation.
+
 ### Variable `kexts`
 
 Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. Example of installing `Lilu` and `WhateverGreen` kexts:

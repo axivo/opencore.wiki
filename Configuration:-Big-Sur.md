@@ -40,7 +40,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.7.1` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.7.2` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -53,17 +53,17 @@ if __name__ == '__main__':
         {
             'project': 'Lilu',
             'repo': 'acidanthera',
-            'version': '1.5.4'
+            'version': '1.5.5'
         },
         {
-            'project': 'SidecarFixup',
+            'project': 'FeatureUnlock',
             'repo': 'acidanthera',
-            'version': '1.0.2'
+            'version': '1.0.3'
         },
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.5.1'
+            'version': '1.5.2'
         }
     ]
     build = OpenCoreBuild('Volumes/EFI', kexts)
@@ -129,9 +129,7 @@ if __name__ == '__main__':
         'PlatformInfo': {
             'SMBIOS': {
                 'BIOSVersion': '9999.0.0.0.0',
-                'BoardProduct': 'Mac-7BA5B2D9E42DDD94',
-                'FirmwareFeatures': build.unhexlify('03 54 0C E0'),
-                'FirmwareFeaturesMask': build.unhexlify('3F FF 1F FF')
+                'BoardProduct': 'Mac-7BA5B2D9E42DDD94'
             },
             'UpdateSMBIOS': True
         },
