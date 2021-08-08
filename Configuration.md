@@ -106,7 +106,7 @@ This will add into `config.plist` the following code:
 To create your `EFI` directory tree and `config.plist` file, run:
 
 ```sh
-~$ python setup.py
+~$ python -B setup.py
 ```
 
 This will create the following tree, with all required files:
