@@ -14,8 +14,9 @@ In the learning example listed below, we will create a setup file which implemen
 The following components will be installed:
 
 - [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
+- [Latebloom](https://forums.macrumors.com/2303986) for macOS Big Sur 11.3+
 - [Lilu](https://github.com/acidanthera/Lilu)
-  - [SidecarFixup](https://github.com/acidanthera/SidecarFixup)
+  - [FeatureUnlock](https://github.com/acidanthera/FeatureUnlock)
   - [WhateverGreen](https://github.com/acidanthera/WhateverGreen)
 - [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
   - [OcBinaryData](https://github.com/acidanthera/OcBinaryData), needed for OpenCanopy
