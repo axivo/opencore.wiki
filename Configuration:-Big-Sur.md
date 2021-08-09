@@ -108,7 +108,7 @@ if __name__ == '__main__':
                 'HideAuxiliary': True,
                 'PollAppleHotKeys': True,
                 'PickerMode': 'External',
-                'ShowPicker': False
+                'ShowPicker': True
             },
             'Security': {
                 'AllowSetDefault': True,
