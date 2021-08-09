@@ -7,7 +7,8 @@ In the learning example listed below, we will create a setup file which implemen
 - OpenCanopy implementation on a black boot screen
 - Pulse RX580 GPU hardware acceleration support, through iMac Pro hybridization (system specific device path)
 - NVMe external disks displayed as internal disks (system specific device path)
-- Night Shift enabled with `SidecarFixup` Lilu plugin
+- Night Shift enabled with `FeatureUnlock` Lilu plugin
+- Experimental `Latebloom` fix for macOS Big Sur 11.3+ race condition
 - Software Updates enabled
 
 The following components will be installed:
@@ -59,6 +60,11 @@ if __name__ == '__main__':
             'project': 'FeatureUnlock',
             'repo': 'acidanthera',
             'version': '1.0.3'
+        },
+        {
+            'project': 'latebloom',
+            'repo': 'macrumors',
+            'version': '0.19'
         },
         {
             'project': 'WhateverGreen',
