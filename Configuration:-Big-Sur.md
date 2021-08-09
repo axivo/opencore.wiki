@@ -19,7 +19,7 @@ The following components will be installed:
   - [FeatureUnlock](https://github.com/acidanthera/FeatureUnlock)
   - [WhateverGreen](https://github.com/acidanthera/WhateverGreen)
 - [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
-  - [OcBinaryData](https://github.com/acidanthera/OcBinaryData), needed for OpenCanopy
+  - [OcBinaryData](https://github.com/acidanthera/OcBinaryData)
 
 ## Clone Repo
 
