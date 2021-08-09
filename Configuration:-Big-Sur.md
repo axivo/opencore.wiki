@@ -14,7 +14,7 @@ In the learning example listed below, we will create a setup file which implemen
 The following components will be installed:
 
 - [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
-- [Latebloom](https://forums.macrumors.com/2303986) for macOS Big Sur 11.3+
+- [Latebloom](https://forums.macrumors.com/2303986)
 - [Lilu](https://github.com/acidanthera/Lilu)
   - [FeatureUnlock](https://github.com/acidanthera/FeatureUnlock)
   - [WhateverGreen](https://github.com/acidanthera/WhateverGreen)
