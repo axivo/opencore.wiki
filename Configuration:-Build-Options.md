@@ -91,7 +91,7 @@ if __name__ == '__main__':
         {
             'project': 'LiluBeta',
             'repo': 'acidanthera',
-            'version': '2.0.0'
+            'version': '5.0.0'
         }
     ]
     build.write_tree()
