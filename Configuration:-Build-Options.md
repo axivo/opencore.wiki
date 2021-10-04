@@ -13,7 +13,7 @@ build = OpenCoreBuild('Volumes/EFI')
 build.write_tree(True)
 ```
 
-Setting `debug` variable to `True` will force the usage of `DEBUG` packages for OpenCore and any kexts defined into [`kexts`](Configuration#variable-kexts) variable.
+Setting `debug` variable to `True` will force the usage of `DEBUG` packages for OpenCore and any kexts defined into [`build.kexts`](Configuration#variable-build.kexts) variable.
 
 ## OpenCore Master Branch Build
 
@@ -29,7 +29,7 @@ You can install them with [Homebrew](https://brew.sh):
 ~$ brew install acpica mtoc nasm
 ```
 
-If current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.6.3`, the `master` branch build version will be the next scheduled release, for example `0.6.4`. Clone the OpenCore repo and build the binaries:
+If current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.7.4`, the `master` branch build version will be the next scheduled release, for example `0.7.5`. Clone the OpenCore repo and build the binaries:
 
 ```sh
 ~$ git clone https://github.com/acidanthera/OpenCorePkg.git
@@ -38,24 +38,24 @@ If current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.6
 
 ~$ ls -lh Binaries
 total 13168
--rw-r--r--  1 floren  staff   3.6M 28 Nov 13:41 OpenCore-0.6.4-DEBUG.zip
--rw-r--r--  1 floren  staff   2.8M 28 Nov 13:42 OpenCore-0.6.4-RELEASE.zip
+-rw-r--r--  1 floren  staff   3.6M 10 Oct 13:41 OpenCore-0.7.5-DEBUG.zip
+-rw-r--r--  1 floren  staff   2.8M 10 Oct 13:42 OpenCore-0.7.5-RELEASE.zip
 ```
 
-To generate a basic OpenCore tree and configuration using the new binary, execute the following steps:
+To generate a basic OpenCore tree and configuration using the new binaries, execute the following steps:
 
 - Create a new branch:
     ```sh
     ~$ git clone https://github.com/axivo/opencore.git
     ~$ cd opencore
-    ~$ git branch build/oc-0.6.4
-    ~$ git checkout build/oc-0.6.4
+    ~$ git branch build/oc-0.7.5
+    ~$ git checkout build/oc-0.7.5
     ```
-- Copy the new binary into [`opencore/files`](../../opencore/tree/master/files) directory
-- Update the `OpenCoreBuild` `version` variable from `0.6.3` to `0.6.4`
+- Copy the new binaries into [`opencore/files`](../../opencore/tree/master/files) directory
+- Update the `OpenCoreBuild` `version` variable from `0.7.4` to `0.7.5`
 - Run the `python setup.py` command
 
-[`setup.py` configuration](../../opencore/tree/master/setup.py) file example with `build.version` set to `0.6.4`:
+[`setup.py` configuration](../../opencore/tree/master/setup.py) file example with `build.version` set to `0.7.5`:
 
 ```python
 #!/usr/bin/env python
@@ -64,9 +64,8 @@ from opencore.build import OpenCoreBuild
 
 
 if __name__ == '__main__':
-    kexts = []
-    build = OpenCoreBuild('Volumes/EFI', kexts)
-    build.version = '0.6.4'
+    build = OpenCoreBuild('Volumes/EFI')
+    build.version = '0.7.5'
     build.write_tree()
 
     settings = {}
@@ -87,14 +86,14 @@ from opencore.build import OpenCoreBuild
 
 
 if __name__ == '__main__':
-    kexts = [
+    build = OpenCoreBuild('Volumes/EFI')
+    build.kexts = [
         {
             'project': 'LiluBeta',
             'repo': 'acidanthera',
             'version': '2.0.0'
         }
     ]
-    build = OpenCoreBuild('Volumes/EFI', kexts)
     build.write_tree()
 
     settings = {}
@@ -104,4 +103,4 @@ if __name__ == '__main__':
 
 The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-Class-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse). In case of a custom kext, the file is local, therefore `repo` key is ignored.
 
-See the [global definition](Configuration#variable-kexts), for `kexts` variable usage.
+See the [global definition](Configuration#variable-build.kexts), for `build.kexts` variable usage.
