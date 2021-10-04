@@ -51,12 +51,12 @@ This results in a very compact file, containing only the changes to default Open
 
 For additional information, see the [Build Options](Configuration%3A-Build-Options) documentation.
 
-### Variable `kexts`
+### Variable `build.kexts`
 
 Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. Example of installing `Lilu` and `WhateverGreen` kexts:
 
 ```python
-kexts = [
+build.kexts = [
     {
         'project': 'Lilu',
         'repo': 'acidanthera',
@@ -71,6 +71,52 @@ kexts = [
 ```
 
 The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-Class-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse).
+
+### Variable `build.patches`
+
+Contains a list of patch dictionaries, which will configure and add the patches into EFI tree. Example of installing SurPlus patches:
+
+```python
+build.patches = [
+    {
+        'Base': '_early_random',
+        'Find': build.unhexlify('00 74 23 48 8B'),
+        'Identifier': 'kernel',
+        'Limit': 800,
+        'MinKernel': '20.4.0',
+        'Replace': build.unhexlify('00 EB 23 48 8B')
+    },
+    {
+        'Base': '_register_and_init_prng',
+        'Find': build.unhexlify('BA 48 01 00 00 31 F6'),
+        'Identifier': 'kernel',
+        'Limit': 256,
+        'MinKernel': '20.4.0',
+        'Replace': build.unhexlify('BA 48 01 00 00 EB 05')
+    }
+]
+```
+
+The following failsafe properties are used, unless specified into `build.patches` dictionary:
+
+```python
+properties = {
+    'Arch': 'x86_64',
+    'Base': '',
+    'Comment': '',
+    'Count': 1,
+    'Enabled': True,
+    'Find': Data(''),
+    'Identifier': '',
+    'Limit': 0,
+    'Mask': Data(''),
+    'MaxKernel': '',
+    'MinKernel': '',
+    'Replace': Data(''),
+    'ReplaceMask': Data(''),
+    'Skip': 0
+}
+```
 
 ### Variable `settings`
 

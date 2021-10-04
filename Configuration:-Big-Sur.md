@@ -42,7 +42,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.7.3` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.7.4` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -51,12 +51,8 @@ from opencore.build import OpenCoreBuild
 
 
 if __name__ == '__main__':
-    kexts = [
-        {
-            'project': 'latebloom',
-            'repo': 'macrumors',
-            'version': '0.20'
-        },
+    build = OpenCoreBuild('Volumes/EFI')
+    build.kexts = [
         {
             'project': 'Lilu',
             'repo': 'acidanthera',
@@ -70,10 +66,27 @@ if __name__ == '__main__':
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.5.3'
+            'version': '1.5.4'
         }
     ]
-    build = OpenCoreBuild('Volumes/EFI', kexts)
+    build.patches = [
+        {
+            'Base': '_early_random',
+            'Find': build.unhexlify('00 74 23 48 8B'),
+            'Identifier': 'kernel',
+            'Limit': 800,
+            'MinKernel': '20.4.0',
+            'Replace': build.unhexlify('00 EB 23 48 8B')
+        },
+        {
+            'Base': '_register_and_init_prng',
+            'Find': build.unhexlify('BA 48 01 00 00 31 F6'),
+            'Identifier': 'kernel',
+            'Limit': 256,
+            'MinKernel': '20.4.0',
+            'Replace': build.unhexlify('BA 48 01 00 00 EB 05')
+        }
+    ]
     build.write_tree()
 
     settings = {
@@ -146,14 +159,16 @@ if __name__ == '__main__':
             'ConnectDrivers': True,
             'Drivers': [
                 {
-                    'Path': 'OpenCanopy.efi',
+                    'Arguments': '',
+                    'Comment': '',
                     'Enabled': True,
-                    'Arguments': ''
+                    'Path': 'OpenCanopy.efi'
                 },
                 {
-                    'Path': 'OpenRuntime.efi',
+                    'Arguments': '',
+                    'Comment': '',
                     'Enabled': True,
-                    'Arguments': ''
+                    'Path': 'OpenRuntime.efi'
                 }
             ],
             'Output': {
@@ -173,9 +188,13 @@ if __name__ == '__main__':
     build.run_misc_tasks()
 ```
 
-## Variable `kexts`
+## Variable `build.kexts`
 
-See the [global definition](Configuration#variable-kexts), for usage.
+See the [global definition](Configuration#variable-build.kexts), for usage.
+
+## Variable `build.patches`
+
+See the [global definition](Configuration#variable-build.patches), for usage.
 
 ## Variable `settings`
 

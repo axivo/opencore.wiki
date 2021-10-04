@@ -9,13 +9,18 @@ Generates the EFI tree and `config.plist` file.
 Constructs a new `OpenCoreBuild` object.
 
 - param `directory`: Path of the build directory
-- param `kexts`: List of kexts to be installed
 
 ### Method `configure_kexts(self, kexts=[])`
 
-Configures the kext settings.
+Inserts kexts into kernel `Add` data settings.
 
-- param `kexts`: List of kexts to be configured
+- param `kexts`: List of kext properties to be applied
+
+### Method `configure_patches(self, patches=[])`
+
+Inserts patches into kernel `Patch` data settings.
+
+- param `kexts`: List of patch properties to be applied
 
 ### Method `copy_tree(self, source, destination)`
 
