@@ -77,7 +77,7 @@ if __name__ == '__main__':
 
 Custom kexts can be created and used by adding them into [`opencore/files`](../../opencore/tree/master/files) directory. The Acidanthera file naming convention must be respected with a `<name>-<version>-<releasetype>.zip` format. Both `RELEASE` and `DEBUG` packages should be generated, in case end-users enable the `debug` build.
 
-To install a custom kext named `LiluBeta-2.0.0-RELEASE.zip`, place the compressed file into [`opencore/files`](../../opencore/tree/master/files) directory and define it into [`setup.py` configuration](../../opencore/tree/master/setup.py) file:
+To install a custom kext named `LiluBeta-5.0.0-RELEASE.zip`, place the compressed file into [`opencore/files`](../../opencore/tree/master/files) directory and define it into [`setup.py` configuration](../../opencore/tree/master/setup.py) file:
 
 ```python
 #!/usr/bin/env python
