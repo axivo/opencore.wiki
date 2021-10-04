@@ -13,7 +13,7 @@ build = OpenCoreBuild('Volumes/EFI')
 build.write_tree(True)
 ```
 
-Setting `debug` variable to `True` will force the usage of `DEBUG` packages for OpenCore and any kexts defined into [`build.kexts`](Configuration#variable-build.kexts) variable.
+Setting `debug` variable to `True` will force the usage of `DEBUG` packages for OpenCore and any kexts defined into [`build.kexts`](Configuration#variable-buildkexts) variable.
 
 ## OpenCore Master Branch Build
 
@@ -103,4 +103,4 @@ if __name__ == '__main__':
 
 The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-Class-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse). In case of a custom kext, the file is local, therefore `repo` key is ignored.
 
-See the [global definition](Configuration#variable-build.kexts), for `build.kexts` variable usage.
+See the [global definition](Configuration#variable-buildkexts), for `build.kexts` variable usage.

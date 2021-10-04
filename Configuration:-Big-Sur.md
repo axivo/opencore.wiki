@@ -190,11 +190,11 @@ if __name__ == '__main__':
 
 ## Variable `build.kexts`
 
-See the [global definition](Configuration#variable-build.kexts), for usage.
+See the [global definition](Configuration#variable-buildkexts), for usage.
 
 ## Variable `build.patches`
 
-See the [global definition](Configuration#variable-build.patches), for usage.
+See the [global definition](Configuration#variable-buildpatches), for usage.
 
 ## Variable `settings`
 
