@@ -7,14 +7,14 @@ In the learning example listed below, we will create a setup file which implemen
 - OpenCanopy implementation on a black boot screen
 - Pulse RX580 GPU hardware acceleration support, through iMac Pro hybridization (system specific device path)
 - NVMe external disks displayed as internal disks (system specific device path)
-- Night Shift enabled with `FeatureUnlock` Lilu plugin
+- Night Shift enabled with `NightShiftEnabler` Lilu plugin
 - SurPlus patch, emulating the `rdrand` CPU instruction
 
 The following components will be installed:
 
 - [AppleMCEReporterDisabler](../../../../../acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
 - [Lilu](../../../../../acidanthera/Lilu)
-  - [FeatureUnlock](../../../../../acidanthera/FeatureUnlock)
+  - [NightShiftEnabler](../../../../../cdf/NightShiftEnabler)
   - [WhateverGreen](../../../../../acidanthera/WhateverGreen)
 - [OpenCorePkg](../../../../../acidanthera/OpenCorePkg)
   - [OcBinaryData](../../../../../acidanthera/OcBinaryData)
@@ -58,9 +58,9 @@ if __name__ == '__main__':
             'version': '1.5.6'
         },
         {
-            'project': 'FeatureUnlock',
-            'repo': 'acidanthera',
-            'version': '1.0.3'
+            'project': 'NightShiftEnabler',
+            'repo': 'cdf',
+            'version': '1.1.1'
         },
         {
             'project': 'WhateverGreen',
