@@ -8,18 +8,18 @@ In the learning example listed below, we will create a setup file which implemen
 - Pulse RX580 GPU hardware acceleration support, through iMac Pro hybridization (system specific device path)
 - NVMe external disks displayed as internal disks (system specific device path)
 - Night Shift enabled with `FeatureUnlock` Lilu plugin
-- Experimental `Latebloom` fix for macOS Big Sur 11.3+ race condition
+- SurPlus patch, emulating the `rdrand` CPU instruction
 - Software Updates enabled
 
 The following components will be installed:
 
 - [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
-- [Latebloom](https://forums.macrumors.com/2303986)
 - [Lilu](https://github.com/acidanthera/Lilu)
   - [FeatureUnlock](https://github.com/acidanthera/FeatureUnlock)
   - [WhateverGreen](https://github.com/acidanthera/WhateverGreen)
 - [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
   - [OcBinaryData](https://github.com/acidanthera/OcBinaryData)
+- [SurPlus](../../../../../reenigneorcim/SurPlus)
 
 ## Clone Repo
 

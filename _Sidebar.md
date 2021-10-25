@@ -4,3 +4,4 @@
   * [Class `OpenCoreBuild`](Configuration%3A-Class-OpenCoreBuild)
   * **File `setup.py`**
     * [Big Sur](Configuration%3A-Big-Sur)
+    * [Monterey](Configuration%3A-Monterey)
