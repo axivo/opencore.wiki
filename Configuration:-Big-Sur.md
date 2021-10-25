@@ -9,17 +9,16 @@ In the learning example listed below, we will create a setup file which implemen
 - NVMe external disks displayed as internal disks (system specific device path)
 - Night Shift enabled with `FeatureUnlock` Lilu plugin
 - SurPlus patch, emulating the `rdrand` CPU instruction
-- Software Updates enabled
 
 The following components will be installed:
 
-- [AppleMCEReporterDisabler](https://github.com/acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
-- [Lilu](https://github.com/acidanthera/Lilu)
-  - [FeatureUnlock](https://github.com/acidanthera/FeatureUnlock)
-  - [WhateverGreen](https://github.com/acidanthera/WhateverGreen)
-- [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
-  - [OcBinaryData](https://github.com/acidanthera/OcBinaryData)
-- [SurPlus](../../../../../reenigneorcim/SurPlus)
+- [AppleMCEReporterDisabler](../../../../../acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
+- [Lilu](../../../../../acidanthera/Lilu)
+  - [FeatureUnlock](../../../../../acidanthera/FeatureUnlock)
+  - [WhateverGreen](../../../../../acidanthera/WhateverGreen)
+- [OpenCorePkg](../../../../../acidanthera/OpenCorePkg)
+  - [OcBinaryData](../../../../../acidanthera/OcBinaryData)
+- [SurPlus Patch](../../../../../reenigneorcim/SurPlus)
 
 ## Clone Repo
 
