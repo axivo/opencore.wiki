@@ -1,4 +1,4 @@
-This wiki page will detail the required steps to generate a basic OpenCore tree and configuration for macOS Big Sur operating system.
+This wiki page will detail the required steps to generate a basic OpenCore tree and configuration for macOS Big Sur operating system. With the official release of macOS Monterey, this page will not be maintained anymore and kept for archive purposes only. Use instead the [Monterey Configuration wiki](Configuration%3A-Monterey) instead.
 
 ## Configuration Setup
 
