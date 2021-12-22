@@ -80,6 +80,7 @@ Contains a list of patch dictionaries, which will configure and add the patches 
 build.patches = [
     {
         'Base': '_early_random',
+        'Comment': 'SurPlus 1',
         'Find': build.unhexlify('00 74 23 48 8B'),
         'Identifier': 'kernel',
         'Limit': 800,
@@ -88,6 +89,7 @@ build.patches = [
     },
     {
         'Base': '_register_and_init_prng',
+        'Comment': 'SurPlus 2',
         'Find': build.unhexlify('BA 48 01 00 00 31 F6'),
         'Identifier': 'kernel',
         'Limit': 256,
