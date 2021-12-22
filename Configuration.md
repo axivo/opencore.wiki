@@ -187,8 +187,8 @@ Once the directory tree is created and `config.plist` validated, update the `EFI
 /dev/disk0 (internal, physical):
    #:                       TYPE NAME                    SIZE       IDENTIFIER
    0:      GUID_partition_scheme                        *500.1 GB   disk0
-   1:                        EFI ⁨EFI⁩                     209.7 MB   disk0s1
-   2:                 Apple_APFS ⁨Container disk2⁩         499.9 GB   disk0s2
+   1:                        EFI EFI                     209.7 MB   disk0s1
+   2:                 Apple_APFS Container disk2         499.9 GB   disk0s2
 
 ~$ sudo diskutil mount /dev/disk0s1
 Password:
