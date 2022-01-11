@@ -41,7 +41,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.7.5` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.7.7` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -55,17 +55,17 @@ if __name__ == '__main__':
         {
             'project': 'Lilu',
             'repo': 'acidanthera',
-            'version': '1.5.7'
+            'version': '1.5.9'
         },
         {
-            'project': 'NightShiftEnabler',
-            'repo': 'cdf',
-            'version': '1.1.1'
+            'project': 'FeatureUnlock',
+            'repo': 'acidanthera',
+            'version': '1.0.5'
         },
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.5.5'
+            'version': '1.5.6'
         }
     ]
     build.write_tree()
