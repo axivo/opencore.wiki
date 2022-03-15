@@ -58,6 +58,15 @@ Contains a list of kext dictionaries, which will configure and add the kexts int
 ```python
 build.kexts = [
     {
+        'project': 'ASPP-Override',
+        'properties': {
+            'ExecutablePath': '',
+            'MinKernel': '21.4.0'
+        },
+        'repo': 'dortania',
+        'version': '1.0.1'
+    },
+    {
         'project': 'Lilu',
         'repo': 'acidanthera',
         'version': '1.4.9'
@@ -71,6 +80,21 @@ build.kexts = [
 ```
 
 The `project`, `repo` and `version` keys define the Github download link for [each specified kext](Configuration%3A-Class-OpenCoreBuild#method-install_kextself-repo-project-version-debugfalse).
+
+The following failsafe `properties` are used, unless specified into `build.kexts` dictionary:
+
+```python
+properties = {
+    'Arch': 'x86_64',
+    'BundlePath': '<project>.kext'),
+    'Comment': '',
+    'Enabled': True,
+    'ExecutablePath': 'Contents/MacOS/<project>'),
+    'MaxKernel': '',
+    'MinKernel': '',
+    'PlistPath': 'Contents/Info.plist'
+}
+```
 
 ### Variable `build.patches`
 
@@ -99,7 +123,7 @@ build.patches = [
 ]
 ```
 
-The following failsafe properties are used, unless specified into `build.patches` dictionary:
+The following failsafe `properties` are used, unless specified into `build.patches` dictionary:
 
 ```python
 properties = {

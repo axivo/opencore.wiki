@@ -7,18 +7,18 @@ In the learning example listed below, we will create a setup file which implemen
 - OpenCanopy implementation on a black boot screen
 - Pulse RX580 GPU hardware acceleration support, through iMac Pro hybridization (system specific device path)
 - NVMe external disks displayed as internal disks (system specific device path)
-- Night Shift enabled with `NightShiftEnabler` Lilu plugin
-- SurPlus patch, avoiding `CoreCrypto` being used before `zalloc` is fully initialized
+- Night Shift enabled with `FeatureUnlock` Lilu plugin
 
 The following components will be installed:
 
 - [AppleMCEReporterDisabler](../../../../../acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
+- [ASPP-Override](../../../../../dortania/OpenCore-Legacy-Patcher/tree/main/payloads/Kexts/Misc) (required for macOS Monterey 12.3+)
 - [Lilu](../../../../../acidanthera/Lilu)
-  - [NightShiftEnabler](../../../../../cdf/NightShiftEnabler)
+  - [FeatureUnlock](../../../../../acidanthera/FeatureUnlock)
   - [WhateverGreen](../../../../../acidanthera/WhateverGreen)
 - [OpenCorePkg](../../../../../acidanthera/OpenCorePkg)
   - [OcBinaryData](../../../../../acidanthera/OcBinaryData)
-- [SurPlus Patch](../../../../../reenigneorcim/SurPlus)
+- [SurPlus Patch](../../../../../reenigneorcim/SurPlus) (required for macOS Monterey 12.1-)
 
 ## Clone Repo
 
@@ -53,19 +53,28 @@ if __name__ == '__main__':
     build = OpenCoreBuild('Volumes/EFI')
     build.kexts = [
         {
+            'project': 'ASPP-Override',
+            'properties': {
+                'ExecutablePath': '',
+                'MinKernel': '21.4.0'
+            },
+            'repo': 'dortania',
+            'version': '1.0.1'
+        },
+        {
             'project': 'Lilu',
             'repo': 'acidanthera',
-            'version': '1.5.9'
+            'version': '1.6.0'
         },
         {
             'project': 'FeatureUnlock',
             'repo': 'acidanthera',
-            'version': '1.0.5'
+            'version': '1.0.7'
         },
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.5.6'
+            'version': '1.5.8'
         }
     ]
     build.write_tree()
@@ -98,7 +107,8 @@ if __name__ == '__main__':
                 'PollAppleHotKeys': True,
                 'PickerMode': 'External',
                 'PickerVariant': 'Default',
-                'ShowPicker': True
+                'ShowPicker': True,
+                'Timeout': 10
             },
             'Security': {
                 'AllowSetDefault': True,
@@ -158,11 +168,43 @@ if __name__ == '__main__':
 
 See the [global definition](Configuration#variable-buildkexts), for usage.
 
+For Monterey version 12.3+, the `ASPP-Override` kext is required:
+
+```python
+    build.kexts = [
+        {
+            'project': 'ASPP-Override',
+            'properties': {
+                'ExecutablePath': '',
+                'MinKernel': '21.4.0'
+            },
+            'repo': 'dortania',
+            'version': '1.0.1'
+        },
+        {
+            'project': 'Lilu',
+            'repo': 'acidanthera',
+            'version': '1.6.0'
+        },
+        {
+            'project': 'FeatureUnlock',
+            'repo': 'acidanthera',
+            'version': '1.0.7'
+        },
+        {
+            'project': 'WhateverGreen',
+            'repo': 'acidanthera',
+            'version': '1.5.8'
+        }
+    ]
+    build.write_tree()
+```
+
 ## Variable `build.patches`
 
 See the [global definition](Configuration#variable-buildpatches), for usage.
 
-For any Monterey version prior 12.1, the SurPlus patches are required:
+For any Monterey version prior 12.1, the `SurPlus` patches are required:
 
 ```python
     build.patches = [
