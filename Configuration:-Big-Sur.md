@@ -27,11 +27,13 @@ See the [global definition](Configuration#repo-clone), for usage.
 Create a working branch for your setup:
 
 ```sh
-~$ git clone https://github.com/axivo/opencore.git
+~$ git clone -b 1.2.6 --depth 1 https://github.com/axivo/opencore.git
 ~$ cd opencore
 ~$ git branch build/big-sur
 ~$ git checkout build/big-sur
 ```
+
+Starting with release `1.2.7`, Python 2 libraries are obsolete.
 
 ## File `setup.py`
 

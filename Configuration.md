@@ -1,6 +1,6 @@
-This document provides additional information and examples for OpenCore end-user configuration file format, used to set up the correct functionalities of the macOS operating system and should not be considered a substitute to [official documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
+This document provides additional information and examples for OpenCore end-user configuration file format, used to set up the correct functionalities of the macOS operating system and should not be considered a substitute to [ documentation](../../../acidanthera/OpenCorePkg/tree/master/Docs).
 
-## Recomended Editor
+## Recommended Editor
 
 We recommend using [Visual Studio Code](https://code.visualstudio.com) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
 
@@ -14,20 +14,26 @@ You can install Visual Studio Code with [Homebrew](https://brew.sh):
 
 ## Repo Clone
 
-To clone the repository, run:
+To clone a specific release, run:
+
+```sh
+~$ git clone -b <release tag> --depth 1 https://github.com/axivo/opencore.git
+```
+
+The `<release tag>` can be [1.2.0](./../releases/tag/1.2.0), for example.
+
+To clone the repository with Python 2 support, run:
+
+```sh
+~$ git clone -b 1.2.6 --depth 1 https://github.com/axivo/opencore.git
+```
+
+To clone the repository with Python 3 support, run:
 
 ```sh
 ~$ git clone https://github.com/axivo/opencore.git
 ~$ cd opencore
 ```
-
-To clone a specific release, run:
-
-```sh
-~$ git clone -b <release tag> --single-branch https://github.com/axivo/opencore.git
-```
-
-The `<release tag>` can be [1.2.0](./../releases/tag/1.2.0), for example.
 
 ## OpenCore Components
 
@@ -53,7 +59,7 @@ For additional information, see the [Build Options](Configuration%3A-Build-Optio
 
 ### Variable `build.kexts`
 
-Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. Example of installing `Lilu` and `WhateverGreen` kexts:
+Contains a list of kext dictionaries, which will configure and add the kexts into EFI tree. Example of installing `ASPP-Override`, `Lilu` and `WhateverGreen` kexts:
 
 ```python
 build.kexts = [
@@ -132,14 +138,14 @@ properties = {
     'Comment': '',
     'Count': 1,
     'Enabled': True,
-    'Find': Data(''),
+    'Find': b'',
     'Identifier': '',
     'Limit': 0,
-    'Mask': Data(''),
+    'Mask': b'',
     'MaxKernel': '',
     'MinKernel': '',
-    'Replace': Data(''),
-    'ReplaceMask': Data(''),
+    'Replace': b'',
+    'ReplaceMask': b'',
     'Skip': 0
 }
 ```
@@ -175,10 +181,16 @@ This will add into `config.plist` the following code:
 
 ## File `setup.py`
 
-To create your `EFI` directory tree and `config.plist` file, run:
+To create your `EFI` directory tree and `config.plist` file with Python 2, run:
 
 ```sh
 ~$ python -B setup.py
+```
+
+To create your `EFI` directory tree and `config.plist` file with Python 3, run:
+
+```sh
+~$ python3 -B setup.py
 ```
 
 This will create the following tree, with all required files:
@@ -228,4 +240,39 @@ drwxrwxrwx  1 floren  staff   1.0K 19 Nov 17:56 OC
 
 ~$ sudo diskutil unmount /dev/disk0s1
 Volume EFI on disk0s1 unmounted
+```
+
+## Boot Partition
+
+From macOS Mojave, reboot into Recovery:
+
+```sh
+~$ sudo nvram "recovery-boot-mode=unused"
+~$ sudo reboot recovery
+```
+
+In Recovery, open a terminal and mount the OpenCore EFI volume:
+
+```sh
+~# diskutil list /dev/disk0
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *500.1 GB   disk0
+   1:                        EFI EFI                     209.7 MB   disk0s1
+   2:                 Apple_APFS Container disk2         499.9 GB   disk0s2
+
+~# diskutil mount /dev/disk0s1
+Volume EFI on /dev/disk0s1 mounted
+
+~# ls -lh /Volumes/EFI/EFI
+total 3
+drwxrwxrwx  1 floren  staff   512B 19 Nov 17:56 BOOT
+drwxrwxrwx  1 floren  staff   1.0K 19 Nov 17:56 OC
+```
+
+Set the boot partition and reboot:
+
+```sh
+~# bless --mount /Volumes/EFI --setBoot
+~# reboot
 ```

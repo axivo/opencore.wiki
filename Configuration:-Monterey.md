@@ -24,10 +24,21 @@ The following components will be installed:
 
 See the [global definition](Configuration#repo-clone), for usage.
 
-Create a working branch for your setup:
+To clone the repository with Python 2 support (macOS Monterey 12.2.1-), run:
+
+```sh
+~$ git clone -b 1.2.6 --depth 1 https://github.com/axivo/opencore.git
+```
+
+To clone the repository with Python 3 support (macOS Monterey 12.3.+), run:
 
 ```sh
 ~$ git clone https://github.com/axivo/opencore.git
+```
+
+Create a working branch for your new setup:
+
+```sh
 ~$ cd opencore
 ~$ git branch build/monterey
 ~$ git checkout build/monterey
@@ -41,7 +52,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.7.7` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.7.9` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python
@@ -108,7 +119,7 @@ if __name__ == '__main__':
                 'PickerMode': 'External',
                 'PickerVariant': 'Default',
                 'ShowPicker': True,
-                'Timeout': 10
+                'Timeout': 15
             },
             'Security': {
                 'AllowSetDefault': True,
