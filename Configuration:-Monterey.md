@@ -18,7 +18,7 @@ The following components will be installed:
   - [WhateverGreen](../../../../../acidanthera/WhateverGreen)
 - [OpenCorePkg](../../../../../acidanthera/OpenCorePkg)
   - [OcBinaryData](../../../../../acidanthera/OcBinaryData)
-- [SurPlus Patch](../../../../../reenigneorcim/SurPlus) (required for macOS Monterey 12.1-)
+- [SurPlus Patch](../../../../../reenigneorcim/SurPlus) (required for macOS Monterey 12.1 or earlier)
 
 ## Clone Repo
 
