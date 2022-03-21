@@ -12,7 +12,7 @@ In the learning example listed below, we will create a setup file which implemen
 The following components will be installed:
 
 - [AppleMCEReporterDisabler](../../../../../acidanthera/bugtracker/issues/424#issuecomment-535624313) (optional, for dual processors)
-- [ASPP-Override](../../../../../dortania/OpenCore-Legacy-Patcher/tree/main/payloads/Kexts/Misc) (required for macOS Monterey 12.3+)
+- [ASPP-Override](../../../../../dortania/OpenCore-Legacy-Patcher/tree/main/payloads/Kexts/Misc) (required for macOS Monterey 12.3 or newer)
 - [Lilu](../../../../../acidanthera/Lilu)
   - [FeatureUnlock](../../../../../acidanthera/FeatureUnlock)
   - [WhateverGreen](../../../../../acidanthera/WhateverGreen)
