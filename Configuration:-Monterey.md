@@ -55,7 +55,7 @@ Start by editing the `setup.py` file into repo root:
 OpenCore `0.7.9` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 from opencore.build import OpenCoreBuild
 
