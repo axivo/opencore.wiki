@@ -24,13 +24,13 @@ The following components will be installed:
 
 See the [global definition](Configuration#repo-clone), for usage.
 
-To clone the repository with Python 2 support (macOS Monterey 12.2.1-), run:
+To clone the repository with Python 2 support (macOS Monterey 12.2.1 or earlier), run:
 
 ```sh
 ~$ git clone -b 1.2.6 --depth 1 https://github.com/axivo/opencore.git
 ```
 
-To clone the repository with Python 3 support (macOS Monterey 12.3.+), run:
+To clone the repository with Python 3 support (macOS Monterey 12.3+), run:
 
 ```sh
 ~$ git clone https://github.com/axivo/opencore.git
