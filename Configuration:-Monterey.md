@@ -30,7 +30,7 @@ To clone the repository with Python 2 support (macOS Monterey 12.2.1 or earlier)
 ~$ git clone -b 1.2.6 --depth 1 https://github.com/axivo/opencore.git
 ```
 
-To clone the repository with Python 3 support (macOS Monterey 12.3+), run:
+To clone the repository with Python 3 support (macOS Monterey 12.3 or newer), run:
 
 ```sh
 ~$ git clone https://github.com/axivo/opencore.git
