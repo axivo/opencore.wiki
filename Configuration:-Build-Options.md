@@ -66,13 +66,15 @@ To generate a basic OpenCore tree and configuration using the new binaries, exec
 [`setup.py` configuration](../../opencore/tree/master/setup.py) file example with `build.version` set to `0.7.5`:
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 from opencore.build import OpenCoreBuild
 
 
 if __name__ == '__main__':
     build = OpenCoreBuild('Volumes/EFI')
+    build.kexts = []
+    build.patches = []
     build.version = '0.7.5'
     build.write_tree()
 
@@ -102,6 +104,7 @@ if __name__ == '__main__':
             'version': '5.0.0'
         }
     ]
+    build.patches = []
     build.write_tree()
 
     settings = {}
