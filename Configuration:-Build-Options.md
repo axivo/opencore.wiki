@@ -34,7 +34,7 @@ If current [OpenCore release](../../../acidanthera/OpenCorePkg/releases) is `0.7
 To rebuild an already released OpenCore version, use the following `clone` command:
 
 ```sh
-~$ git clone -b 0.7.5 --depth 1 https://github.com/acidanthera/OpenCorePkg.git
+~$ git clone -b 0.7.4 --depth 1 https://github.com/acidanthera/OpenCorePkg.git
 ```
 
 Otherwise, clone the OpenCore master branch and build the binaries:
