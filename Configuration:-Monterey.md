@@ -211,7 +211,7 @@ For Monterey version 12.3+, the `ASPP-Override` kext is required:
     build.write_tree()
 ```
 
-If you experience `zlib` related kernel panics, you can add the optional `NoAVXFSCompressionTypeZlib` kext, below `ASPP-Override` kext:
+If you experience `zlib` related kernel panics, you can add the optional `NoAVXFSCompressionTypeZlib` kext:
 
 ```python
     build.kexts = [
