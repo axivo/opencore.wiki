@@ -211,6 +211,21 @@ For Monterey version 12.3+, the `ASPP-Override` kext is required:
     build.write_tree()
 ```
 
+If you experience `zlib` related kernel panics, you can add the optional `NoAVXFSCompressionTypeZlib` kext, below `ASPP-Override` kext:
+
+```python
+    build.kexts = [
+        {
+            'project': 'NoAVXFSCompressionTypeZlib',
+            'properties': {
+                'MinKernel': '21.5.0'
+            },
+            'repo': 'dortania',
+            'version': '12.3.1'
+        }
+    ]
+```
+
 ## Variable `build.patches`
 
 See the [global definition](Configuration#variable-buildpatches), for usage.
