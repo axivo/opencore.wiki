@@ -191,21 +191,6 @@ For Monterey version 12.3+, the `ASPP-Override` kext is required:
             },
             'repo': 'dortania',
             'version': '1.0.1'
-        },
-        {
-            'project': 'Lilu',
-            'repo': 'acidanthera',
-            'version': '1.6.0'
-        },
-        {
-            'project': 'FeatureUnlock',
-            'repo': 'acidanthera',
-            'version': '1.0.7'
-        },
-        {
-            'project': 'WhateverGreen',
-            'repo': 'acidanthera',
-            'version': '1.5.8'
         }
     ]
     build.write_tree()
