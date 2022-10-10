@@ -52,7 +52,7 @@ Start by editing the `setup.py` file into repo root:
 
 ![Visual Studio Code](./images/vscode-setup.png)
 
-OpenCore `0.7.9` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
+OpenCore `0.8.5` code example (for latest changes, see [`opencore/examples`](../../opencore/commits/master/examples) directory):
 
 ```python
 #!/usr/bin/env python3
@@ -75,17 +75,17 @@ if __name__ == '__main__':
         {
             'project': 'Lilu',
             'repo': 'acidanthera',
-            'version': '1.6.0'
+            'version': '1.6.2'
         },
         {
             'project': 'FeatureUnlock',
             'repo': 'acidanthera',
-            'version': '1.0.7'
+            'version': '1.0.9'
         },
         {
             'project': 'WhateverGreen',
             'repo': 'acidanthera',
-            'version': '1.5.8'
+            'version': '1.6.1'
         }
     ]
     build.write_tree()
@@ -108,7 +108,7 @@ if __name__ == '__main__':
         'Kernel': {
             'Quirks': {
                 'DisableLinkeditJettison': True,
-                'SetApfsTrimTimeout': 9999999
+                'SetApfsTrimTimeout': 0
             }
         },
         'Misc': {
@@ -150,12 +150,14 @@ if __name__ == '__main__':
                     'Arguments': '',
                     'Comment': '',
                     'Enabled': True,
+                    'LoadEarly': False,
                     'Path': 'OpenCanopy.efi'
                 },
                 {
                     'Arguments': '',
                     'Comment': '',
                     'Enabled': True,
+                    'LoadEarly': False,
                     'Path': 'OpenRuntime.efi'
                 }
             ],
