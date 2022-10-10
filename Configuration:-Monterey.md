@@ -195,6 +195,7 @@ For Monterey version 12.3+, the `ASPP-Override` kext is required:
             'version': '1.0.1'
         }
     ]
+    build.write_tree()
 ```
 
 For Monterey version 12.4+ `zlib` related kernel panics, add the optional `NoAVXFSCompressionTypeZlib` kext:
@@ -210,6 +211,7 @@ For Monterey version 12.4+ `zlib` related kernel panics, add the optional `NoAVX
             'version': '12.3.1'
         }
     ]
+    build.write_tree()
 ```
 
 ## Variable `build.patches`
