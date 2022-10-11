@@ -181,13 +181,7 @@ This will add into `config.plist` the following code:
 
 ## File `setup.py`
 
-To create your `EFI` directory tree and `config.plist` file with Python 2, run:
-
-```sh
-~$ python -B setup.py
-```
-
-To create your `EFI` directory tree and `config.plist` file with Python 3, run:
+To create your `EFI` directory tree and `config.plist`, run:
 
 ```sh
 ~$ python3 -B setup.py
